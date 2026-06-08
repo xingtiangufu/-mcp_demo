@@ -1,0 +1,138 @@
+<svg width="1820" height="1040" viewBox="0 0 1820 1040" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .bg { fill: #f7f9fc; }
+      .title { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 36px; font-weight: 700; fill: #12324a; }
+      .sub { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 18px; fill: #667085; }
+      .box { stroke: #cfd9e6; stroke-width: 2; rx: 18; ry: 18; }
+      .head { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 22px; font-weight: 700; fill: #12324a; }
+      .txt { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 16px; fill: #334155; }
+      .small { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 14px; fill: #667085; }
+      .shadow { fill: #cfd8e3; opacity: 0.45; }
+      .line { stroke: #334155; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+      .dline { stroke: #64748b; stroke-width: 3; stroke-dasharray: 8 7; fill: none; marker-end: url(#arrow2); }
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#334155"/>
+    </marker>
+    <marker id="arrow2" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1820" height="1040"/>
+
+  <rect class="shadow" x="58" y="34" width="1704" height="102" rx="22"/>
+  <rect x="50" y="26" width="1704" height="102" rx="22" fill="#ffffff" stroke="#d6deea" stroke-width="2"/>
+  <text class="title" x="88" y="74">调试与日志支撑层关系图</text>
+  <text class="sub" x="88" y="108">展示日志文件、调试目录、异常追踪与各模块记录职责之间的关系</text>
+
+  <rect class="shadow" x="86" y="188" width="286" height="162" rx="18"/>
+  <rect class="box" x="78" y="180" width="286" height="162" fill="#eef2ff"/>
+  <text class="head" x="104" y="216">标准日志系统</text>
+  <text class="txt" x="104" y="248">logging / traceback</text>
+  <text class="txt" x="104" y="276">日志对象、异常栈、告警输出</text>
+  <text class="small" x="104" y="304">所有模块的基础记录能力</text>
+
+  <rect class="shadow" x="430" y="188" width="300" height="162" rx="18"/>
+  <rect class="box" x="422" y="180" width="300" height="162" fill="#e8f7f5"/>
+  <text class="head" x="448" y="216">桌面运行日志</text>
+  <text class="txt" x="448" y="248">desktop_app.py</text>
+  <text class="txt" x="448" y="276">desktop_runtime.log</text>
+  <text class="small" x="448" y="304">宿主启动、后端检查、端口与状态</text>
+
+  <rect class="shadow" x="786" y="188" width="300" height="162" rx="18"/>
+  <rect class="box" x="778" y="180" width="300" height="162" fill="#fff1e7"/>
+  <text class="head" x="804" y="216">语音调试日志</text>
+  <text class="txt" x="804" y="248">app.py / whisper_debug.log</text>
+  <text class="txt" x="804" y="276">采集、识别、模型加载、回退路径</text>
+  <text class="small" x="804" y="304">麦克风与 Whisper 诊断</text>
+
+  <rect class="shadow" x="1142" y="188" width="300" height="162" rx="18"/>
+  <rect class="box" x="1134" y="180" width="300" height="162" fill="#f4ecff"/>
+  <text class="head" x="1160" y="216">安全审计日志</text>
+  <text class="txt" x="1160" y="248">security_server.py</text>
+  <text class="txt" x="1160" y="276">security_audit.log</text>
+  <text class="small" x="1160" y="304">限流、过滤、通过记录</text>
+
+  <rect class="shadow" x="1498" y="188" width="236" height="162" rx="18"/>
+  <rect class="box" x="1490" y="180" width="236" height="162" fill="#f1f8e9"/>
+  <text class="head" x="1516" y="216">会话诊断目录</text>
+  <text class="txt" x="1516" y="248">chat_data/wechat_debug/</text>
+  <text class="txt" x="1516" y="276">文本 + 截图</text>
+  <text class="small" x="1516" y="304">微信自动化问题定位</text>
+
+  <rect class="shadow" x="122" y="480" width="300" height="146" rx="18"/>
+  <rect class="box" x="114" y="472" width="300" height="146" fill="#e9f2ff"/>
+  <text class="head" x="140" y="508">emotion_mic.py</text>
+  <text class="txt" x="140" y="540">emotion_state.json</text>
+  <text class="txt" x="140" y="568">情绪状态、音频指标、OSC</text>
+  <text class="small" x="140" y="596">供角色与宿主读取</text>
+
+  <rect class="shadow" x="480" y="480" width="300" height="146" rx="18"/>
+  <rect class="box" x="472" y="472" width="300" height="146" fill="#fff0f2"/>
+  <text class="head" x="498" y="508">desktop_voice.py / tts_engine.py</text>
+  <text class="txt" x="498" y="540">TTS 状态、播放异常、回调失败</text>
+  <text class="txt" x="498" y="568">Edge TTS / Style-Bert-VITS2</text>
+  <text class="small" x="498" y="596">语音输出链路诊断</text>
+
+  <rect class="shadow" x="838" y="480" width="300" height="146" rx="18"/>
+  <rect class="box" x="830" y="472" width="300" height="146" fill="#f8fafc"/>
+  <text class="head" x="856" y="508">tools/wechat_tools.py</text>
+  <text class="txt" x="856" y="540">窗口枚举、截图、定位、发送</text>
+  <text class="txt" x="856" y="568">pygetwindow / psutil / ImageGrab</text>
+  <text class="small" x="856" y="596">微信自动化调试证据</text>
+
+  <rect class="shadow" x="1196" y="480" width="300" height="146" rx="18"/>
+  <rect class="box" x="1188" y="472" width="300" height="146" fill="#f4ecff"/>
+  <text class="head" x="1214" y="508">security_server.py</text>
+  <text class="txt" x="1214" y="540">audit cache / rate limit / filter</text>
+  <text class="txt" x="1214" y="568">请求通过与拒绝结果</text>
+  <text class="small" x="1214" y="596">安全事件证据记录</text>
+
+  <rect class="shadow" x="240" y="730" width="360" height="126" rx="16"/>
+  <rect class="box" x="232" y="722" width="360" height="126" fill="#f8fafc"/>
+  <text class="head" x="258" y="758">状态持久化</text>
+  <text class="txt" x="258" y="790">emotion_state.json / whisper_debug.log</text>
+  <text class="small" x="258" y="818">用于跨模块共享与复盘</text>
+
+  <rect class="shadow" x="710" y="730" width="360" height="126" rx="16"/>
+  <rect class="box" x="702" y="722" width="360" height="126" fill="#f8fafc"/>
+  <text class="head" x="728" y="758">审计与回放</text>
+  <text class="txt" x="728" y="790">security_audit.log / wechat_debug/</text>
+  <text class="small" x="728" y="818">用于安全与自动化问题定位</text>
+
+  <rect class="shadow" x="1180" y="730" width="360" height="126" rx="16"/>
+  <rect class="box" x="1172" y="722" width="360" height="126" fill="#eef2ff"/>
+  <text class="head" x="1198" y="758">运行控制</text>
+  <text class="txt" x="1198" y="790">desktop_runtime.log / stdout / stderr</text>
+  <text class="small" x="1198" y="818">宿主启动和后端可达性监控</text>
+
+  <line class="line" x1="374" y1="262" x2="422" y2="262"/>
+  <text class="small" x="378" y="242">记录基础</text>
+
+  <line class="line" x1="730" y1="262" x2="778" y2="262"/>
+  <text class="small" x="736" y="242">语音诊断</text>
+
+  <line class="line" x1="1080" y1="262" x2="1134" y2="262"/>
+  <text class="small" x="1086" y="242">安全审计</text>
+
+  <line class="line" x1="1440" y1="262" x2="1490" y2="262"/>
+  <text class="small" x="1442" y="242">会话回放</text>
+
+  <line class="dline" x1="270" y1="472" x2="270" y2="342"/>
+  <text class="small" x="292" y="410">写入状态</text>
+
+  <line class="dline" x1="630" y1="472" x2="630" y2="342"/>
+  <text class="small" x="652" y="410">异常追踪</text>
+
+  <line class="dline" x1="988" y1="472" x2="988" y2="342"/>
+  <text class="small" x="1010" y="410">自动化诊断</text>
+
+  <line class="dline" x1="1340" y1="472" x2="1340" y2="342"/>
+  <text class="small" x="1362" y="410">审计写入</text>
+
+  <rect x="50" y="892" width="1704" height="56" rx="14" fill="#ffffff" stroke="#d6deea"/>
+  <text class="head" x="80" y="928">关系总结：</text>
+  <text class="txt" x="230" y="928">标准日志系统是基础，桌面运行日志、语音调试日志、安全审计日志和微信诊断目录分别服务不同模块；这些记录共同支撑启动排障、语音复盘、安全追踪和自动化问题定位。</text>
+</svg>

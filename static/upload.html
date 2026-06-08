@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📁 文件上传 - 星光咖啡馆</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    background: #1a1a2e;
+    color: #e0e0e0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30px 15px;
+  }
+  .container {
+    width: 100%;
+    max-width: 700px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 1.6rem;
+    margin-bottom: 6px;
+    color: #ffd700;
+    text-shadow: 0 0 20px rgba(255,215,0,0.3);
+  }
+  .subtitle {
+    text-align: center;
+    color: #888;
+    font-size: 0.85rem;
+    margin-bottom: 24px;
+  }
+
+  /* ── 上传区域 ── */
+  .drop-zone {
+    border: 2px dashed #444;
+    border-radius: 12px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: rgba(255,255,255,0.02);
+    margin-bottom: 20px;
+  }
+  .drop-zone:hover, .drop-zone.dragover {
+    border-color: #ffd700;
+    background: rgba(255,215,0,0.05);
+  }
+  .drop-zone .icon { font-size: 2.5rem; margin-bottom: 10px; }
+  .drop-zone .hint { color: #888; font-size: 0.9rem; }
+  .drop-zone .hint span { color: #ffd700; text-decoration: underline; cursor: pointer; }
+  .drop-zone input[type="file"] { display: none; }
+
+  /* ── 进度条 ── */
+  .progress-wrap {
+    display: none;
+    margin-bottom: 16px;
+  }
+  .progress-bar-bg {
+    background: #333;
+    border-radius: 6px;
+    height: 8px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ffd700, #ffaa00);
+    border-radius: 6px;
+    width: 0%;
+    transition: width 0.2s;
+  }
+  .progress-text {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #aaa;
+    margin-top: 6px;
+  }
+
+  /* ── 文件列表 ── */
+  .file-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .file-list-header h2 {
+    font-size: 1.1rem;
+    color: #ccc;
+  }
+  .btn {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+  }
+  .btn-refresh {
+    background: #333;
+    color: #aaa;
+  }
+  .btn-refresh:hover { background: #444; color: #fff; }
+  .btn-danger {
+    background: #5c1a1a;
+    color: #ff6b6b;
+  }
+  .btn-danger:hover { background: #7a2020; }
+
+  .file-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .file-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: all 0.2s;
+  }
+  .file-item:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(255,215,0,0.2);
+  }
+  .file-item .fi-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .file-item .fi-info { flex: 1; min-width: 0; }
+  .file-item .fi-name {
+    font-weight: 500;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .file-item .fi-meta {
+    font-size: 0.75rem;
+    color: #777;
+    margin-top: 2px;
+  }
+  .file-item .fi-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .btn-sm {
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-copy {
+    background: #2a3a5c;
+    color: #7eb8ff;
+  }
+  .btn-copy:hover { background: #3a4a6c; }
+  .btn-dl {
+    background: #2a4a2a;
+    color: #7eff7e;
+  }
+  .btn-dl:hover { background: #3a5a3a; }
+  .btn-del {
+    background: #4a2a2a;
+    color: #ff7e7e;
+  }
+  .btn-del:hover { background: #5a3a3a; }
+
+  .checkbox-wrap {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .checkbox-wrap input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #ffd700;
+    cursor: pointer;
+  }
+
+  .batch-bar {
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    margin-bottom: 12px;
+    background: rgba(255,215,0,0.1);
+    border: 1px solid rgba(255,215,0,0.2);
+    border-radius: 8px;
+    font-size: 0.85rem;
+  }
+  .batch-bar.active { display: flex; }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #555;
+    font-size: 0.9rem;
+  }
+
+  /* ── Toast ── */
+  .toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    z-index: 9999;
+    transform: translateX(120%);
+    transition: transform 0.3s;
+    max-width: 360px;
+  }
+  .toast.show { transform: translateX(0); }
+  .toast.success { background: #1a4a1a; color: #7eff7e; border: 1px solid #2a5a2a; }
+  .toast.error { background: #4a1a1a; color: #ff7e7e; border: 1px solid #5a2a2a; }
+  .toast.info { background: #1a2a4a; color: #7eb8ff; border: 1px solid #2a3a5a; }
+
+  /* ── back link ── */
+  .back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #888;
+    text-decoration: none;
+    font-size: 0.85rem;
+  }
+  .back-link:hover { color: #ffd700; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <a href="/" class="back-link">← 返回聊天</a>
+  <h1>📁 文件上传中心</h1>
+  <p class="subtitle">上传文件后，AI 助手就可以读取和处理它们啦</p>
+
+  <!-- 上传区域 -->
+  <div class="drop-zone" id="dropZone">
+    <div class="icon">🦋</div>
+    <p class="hint">拖拽文件到这里，或 <span id="browseBtn">点击选择文件</span></p>
+    <p class="hint" style="margin-top:6px;font-size:0.75rem">支持任意类型，可多选</p>
+    <input type="file" id="fileInput" multiple>
+  </div>
+
+  <!-- 进度条 -->
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+    <p class="progress-text" id="progressText">上传中...</p>
+  </div>
+
+  <!-- 批量操作栏 -->
+  <div class="batch-bar" id="batchBar">
+    <span>已选 <b id="selectedCount">0</b> 个文件</span>
+    <button class="btn btn-danger" onclick="batchDelete()">🗑️ 删除选中</button>
+  </div>
+
+  <!-- 文件列表 -->
+  <div class="file-list-header">
+    <h2>已上传文件</h2>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-refresh" onclick="loadFiles()">🔄 刷新</button>
+    </div>
+  </div>
+  <ul class="file-list" id="fileList">
+    <li class="empty-state">加载中...</li>
+  </ul>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const dropZone = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+const fileList = document.getElementById('fileList');
+const progressWrap = document.getElementById('progressWrap');
+const progressFill = document.getElementById('progressFill');
+const progressText = document.getElementById('progressText');
+const batchBar = document.getElementById('batchBar');
+const selectedCount = document.getElementById('selectedCount');
+
+// ── 点击上传 ──
+dropZone.addEventListener('click', () => fileInput.click());
+fileInput.addEventListener('change', (e) => {
+  if (e.target.files.length) uploadFiles(e.target.files);
+});
+
+// ── 拖拽上传 ──
+dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+dropZone.addEventListener('drop', (e) => {
+  e.preventDefault();
+  dropZone.classList.remove('dragover');
+  if (e.dataTransfer.files.length) uploadFiles(e.dataTransfer.files);
+});
+
+// ── 上传逻辑 ──
+async function uploadFiles(files) {
+  progressWrap.style.display = 'block';
+  let done = 0;
+  const total = files.length;
+  let failCount = 0;
+
+  for (const file of files) {
+    progressText.textContent = `上传中 (${done + 1}/${total}): ${file.name}`;
+    try {
+      const form = new FormData();
+      form.append('file', file);
+      const res = await fetch('/upload', { method: 'POST', body: form });
+      const data = await res.json();
+      if (data.status !== 'ok') { failCount++; console.error(data.message); }
+    } catch (err) {
+      failCount++;
+      console.error(err);
+    }
+    done++;
+    progressFill.style.width = `${(done / total) * 100}%`;
+  }
+
+  progressText.textContent = `完成！${total - failCount} 个成功${failCount ? `，${failCount} 个失败` : ''}`;
+  setTimeout(() => { progressWrap.style.display = 'none'; progressFill.style.width = '0%'; }, 2000);
+  fileInput.value = '';
+  loadFiles();
+  showToast(`上传完成！${total - failCount}/${total} 个文件成功`, failCount ? 'error' : 'success');
+}
+
+// ── 加载文件列表 ──
+async function loadFiles() {
+  try {
+    const res = await fetch('/upload/list');
+    const data = await res.json();
+    if (data.files.length === 0) {
+      fileList.innerHTML = '<li class="empty-state">暂无文件，上传一些试试吧 ☕</li>';
+      return;
+    }
+    fileList.innerHTML = data.files.map(f => `
+      <li class="file-item">
+        <div class="checkbox-wrap"><input type="checkbox" class="file-cb" data-name="${esc(f.name)}" onchange="updateBatchBar()"></div>
+        <div class="fi-icon">${fileIcon(f.name)}</div>
+        <div class="fi-info">
+          <div class="fi-name" title="${esc(f.name)}">${esc(f.name)}</div>
+          <div class="fi-meta">${formatSize(f.size)} · ${f.time_str}</div>
+        </div>
+        <div class="fi-actions">
+          <button class="btn-sm btn-copy" onclick="copyPath('${esc(f.path)}')" title="复制路径">📋</button>
+          <button class="btn-sm btn-dl" onclick="downloadFile('${esc(f.name)}')" title="下载">⬇️</button>
+          <button class="btn-sm btn-del" onclick="deleteFile('${esc(f.name)}')" title="删除">🗑️</button>
+        </div>
+      </li>
+    `).join('');
+  } catch (err) {
+    fileList.innerHTML = '<li class="empty-state">加载失败，请刷新重试</li>';
+    console.error(err);
+  }
+}
+
+// ── 单个删除 ──
+async function deleteFile(name) {
+  if (!confirm(`确认删除「${name}」？`)) return;
+  const res = await fetch('/upload/delete', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name })
+  });
+  const data = await res.json();
+  showToast(data.message, data.status === 'ok' ? 'success' : 'error');
+  loadFiles();
+}
+
+// ── 批量删除 ──
+async function batchDelete() {
+  const checked = document.querySelectorAll('.file-cb:checked');
+  const names = Array.from(checked).map(cb => cb.dataset.name);
+  if (!names.length) return;
+  if (!confirm(`确认删除 ${names.length} 个文件？`)) return;
+  const res = await fetch('/upload/batch_delete', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ names })
+  });
+  const data = await res.json();
+  showToast(data.message, data.status === 'ok' ? 'success' : 'error');
+  loadFiles();
+  updateBatchBar();
+}
+
+// ── 下载 ──
+function downloadFile(name) {
+  window.open('/upload/download/' + encodeURIComponent(name), '_blank');
+}
+
+// ── 复制路径 ──
+function copyPath(path) {
+  navigator.clipboard.writeText(path).then(() => showToast('路径已复制！', 'info'));
+}
+
+// ── 批量操作栏 ──
+function updateBatchBar() {
+  const count = document.querySelectorAll('.file-cb:checked').length;
+  selectedCount.textContent = count;
+  batchBar.classList.toggle('active', count > 0);
+}
+
+// ── 工具函数 ──
+function formatSize(bytes) {
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+  return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+}
+
+function fileIcon(name) {
+  const ext = name.split('.').pop().toLowerCase();
+  const map = {
+    py: '🐍', js: '📜', ts: '📘', html: '🌐', css: '🎨',
+    json: '📋', md: '📝', txt: '📄', csv: '📊', xls: '📊', xlsx: '📊',
+    png: '🖼️', jpg: '🖼️', jpeg: '🖼️', gif: '🖼️', svg: '🖼️', webp: '🖼️',
+    mp3: '🎵', wav: '🎵', mp4: '🎬', avi: '🎬', mkv: '🎬',
+    pdf: '📕', doc: '📘', docx: '📘',
+    zip: '📦', rar: '📦', '7z': '📦', tar: '📦', gz: '📦',
+    env: '🔐', yml: '⚙️', yaml: '⚙️', toml: '⚙️', xml: '⚙️',
+  };
+  return map[ext] || '📎';
+}
+
+function esc(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function showToast(msg, type = 'info') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast ' + type + ' show';
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ── 初始化 ──
+loadFiles();
+</script>
+</body>
+</html>

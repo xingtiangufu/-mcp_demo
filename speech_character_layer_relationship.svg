@@ -1,0 +1,139 @@
+<svg width="1800" height="1020" viewBox="0 0 1800 1020" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .bg { fill: #f7f9fc; }
+      .title { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 36px; font-weight: 700; fill: #12324a; }
+      .sub { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 18px; fill: #667085; }
+      .box { stroke: #cfd9e6; stroke-width: 2; rx: 18; ry: 18; }
+      .head { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 22px; font-weight: 700; fill: #12324a; }
+      .txt { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 16px; fill: #334155; }
+      .small { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 14px; fill: #667085; }
+      .shadow { fill: #cfd8e3; opacity: 0.45; }
+      .line { stroke: #334155; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+      .dline { stroke: #64748b; stroke-width: 3; stroke-dasharray: 8 7; fill: none; marker-end: url(#arrow2); }
+      .tag { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 14px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#334155"/>
+    </marker>
+    <marker id="arrow2" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1800" height="1020"/>
+
+  <rect class="shadow" x="56" y="34" width="1688" height="102" rx="22"/>
+  <rect x="48" y="26" width="1688" height="102" rx="22" fill="#ffffff" stroke="#d6deea" stroke-width="2"/>
+  <text class="title" x="86" y="74">语音与角色联动层关系图</text>
+  <text class="sub" x="86" y="108">展示情绪检测、桌面语音、Qt 桥接与角色动画之间的联动关系</text>
+
+  <rect class="shadow" x="76" y="190" width="290" height="160" rx="18"/>
+  <rect class="box" x="68" y="182" width="290" height="160" fill="#eef2ff"/>
+  <text class="head" x="94" y="218">语音情绪检测</text>
+  <text class="txt" x="94" y="250">emotion_mic.py</text>
+  <text class="txt" x="94" y="278">numpy / python-osc / socket</text>
+  <text class="small" x="94" y="306">提取 RMS、ZCR 并写入 emotion_state.json</text>
+
+  <rect class="shadow" x="410" y="190" width="290" height="160" rx="18"/>
+  <rect class="box" x="402" y="182" width="290" height="160" fill="#e8f7f5"/>
+  <text class="head" x="428" y="218">桌面语音输出</text>
+  <text class="txt" x="428" y="250">desktop_voice.py / tts_engine.py</text>
+  <text class="txt" x="428" y="278">edge-tts / pyaudio / ctypes</text>
+  <text class="small" x="428" y="306">负责本地 TTS、播放控制与取消</text>
+
+  <rect class="shadow" x="744" y="190" width="300" height="160" rx="18"/>
+  <rect class="box" x="736" y="182" width="300" height="160" fill="#fff1e7"/>
+  <text class="head" x="762" y="218">角色状态管理</text>
+  <text class="txt" x="762" y="250">character_overlay.py</text>
+  <text class="txt" x="762" y="278">CharacterStateManager</text>
+  <text class="small" x="762" y="306">管理 idle / speaking / listening / emotion</text>
+
+  <rect class="shadow" x="1088" y="190" width="320" height="160" rx="18"/>
+  <rect class="box" x="1080" y="182" width="320" height="160" fill="#f4ecff"/>
+  <text class="head" x="1106" y="218">桌面宿主桥接</text>
+  <text class="txt" x="1106" y="250">desktop_app.py</text>
+  <text class="txt" x="1106" y="278">QWebChannel / pyqtSignal / pyqtSlot</text>
+  <text class="small" x="1106" y="306">把状态同步到前端页面与宿主窗口</text>
+
+  <rect class="shadow" x="1450" y="190" width="270" height="160" rx="18"/>
+  <rect class="box" x="1442" y="182" width="270" height="160" fill="#f1f8e9"/>
+  <text class="head" x="1468" y="218">角色展示页</text>
+  <text class="txt" x="1468" y="250">static/character.html</text>
+  <text class="txt" x="1468" y="278">CSS keyframes / JS 状态函数</text>
+  <text class="small" x="1468" y="306">渲染动作、口型与表情动画</text>
+
+  <rect class="shadow" x="124" y="456" width="310" height="150" rx="18"/>
+  <rect class="box" x="116" y="448" width="310" height="150" fill="#f8fafc"/>
+  <text class="head" x="142" y="484">情绪状态文件</text>
+  <text class="txt" x="142" y="516">chat_data/emotion_state.json</text>
+  <text class="txt" x="142" y="544">被读写共享的状态中间件</text>
+  <text class="small" x="142" y="572">供宿主和角色页同步读取</text>
+
+  <rect class="shadow" x="504" y="456" width="310" height="150" rx="18"/>
+  <rect class="box" x="496" y="448" width="310" height="150" fill="#e9f2ff"/>
+  <text class="head" x="522" y="484">语音引擎状态</text>
+  <text class="txt" x="522" y="516">speak_async / cancel / state_callback</text>
+  <text class="txt" x="522" y="544">把 speaking / idle 回传给宿主</text>
+  <text class="small" x="522" y="572">驱动角色口型与播放状态</text>
+
+  <rect class="shadow" x="884" y="456" width="310" height="150" rx="18"/>
+  <rect class="box" x="876" y="448" width="310" height="150" fill="#fff0f2"/>
+  <text class="head" x="902" y="484">Qt Web 容器</text>
+  <text class="txt" x="902" y="516">QWebEngineView / QWebEngineScript</text>
+  <text class="txt" x="902" y="544">加载页面并注入桥接脚本</text>
+  <text class="small" x="902" y="572">保证页面与宿主双向可通</text>
+
+  <rect class="shadow" x="1264" y="456" width="310" height="150" rx="18"/>
+  <rect class="box" x="1256" y="448" width="310" height="150" fill="#f4ecff"/>
+  <text class="head" x="1282" y="484">前端状态函数</text>
+  <text class="txt" x="1282" y="516">window.setCharacterState()</text>
+  <text class="txt" x="1282" y="544">window.setMouthOpen()</text>
+  <text class="small" x="1282" y="572">由宿主桥接触发页面动画</text>
+
+  <rect class="shadow" x="444" y="716" width="380" height="128" rx="16"/>
+  <rect class="box" x="436" y="708" width="380" height="128" fill="#f8fafc"/>
+  <text class="head" x="462" y="744">音频输入链路</text>
+  <text class="txt" x="462" y="776">麦克风采集 -> 情绪分析 -> 状态持久化</text>
+  <text class="small" x="462" y="804">emotion_mic.py 生成角色可消费的 emotion 状态</text>
+
+  <rect class="shadow" x="916" y="716" width="380" height="128" rx="16"/>
+  <rect class="box" x="908" y="708" width="380" height="128" fill="#f8fafc"/>
+  <text class="head" x="934" y="744">输出联动链路</text>
+  <text class="txt" x="934" y="776">TTS 播放 -> 宿主状态 -> 角色表情/口型</text>
+  <text class="small" x="934" y="804">desktop_voice.py 与 character_overlay.py 协同</text>
+
+  <line class="line" x1="366" y1="262" x2="402" y2="262"/>
+  <text class="small" x="368" y="244">输出情绪</text>
+
+  <line class="line" x1="700" y1="262" x2="736" y2="262"/>
+  <text class="small" x="702" y="244">状态驱动</text>
+
+  <line class="line" x1="1044" y1="262" x2="1080" y2="262"/>
+  <text class="small" x="1046" y="244">桥接同步</text>
+
+  <line class="line" x1="1400" y1="262" x2="1442" y2="262"/>
+  <text class="small" x="1400" y="244">页面渲染</text>
+
+  <line class="dline" x1="288" y1="448" x2="266" y2="342"/>
+  <text class="small" x="318" y="390">写入状态文件</text>
+
+  <line class="dline" x1="660" y1="448" x2="556" y2="342"/>
+  <text class="small" x="600" y="390">TTS 状态回传</text>
+
+  <line class="dline" x1="1030" y1="448" x2="926" y2="342"/>
+  <text class="small" x="950" y="390">宿主桥接</text>
+
+  <line class="dline" x1="1410" y1="448" x2="1260" y2="342"/>
+  <text class="small" x="1300" y="390">JS 动画调用</text>
+
+  <line class="line" x1="600" y1="708" x2="600" y2="598"/>
+  <text class="small" x="620" y="650">麦克风输入</text>
+
+  <line class="line" x1="1096" y1="708" x2="1096" y2="598"/>
+  <text class="small" x="1116" y="650">桌面语音输出</text>
+
+  <rect x="48" y="892" width="1688" height="56" rx="14" fill="#ffffff" stroke="#d6deea"/>
+  <text class="head" x="78" y="928">关系总结：</text>
+  <text class="txt" x="228" y="928">emotion_mic 负责情绪识别，desktop_voice 负责语音播放，character_overlay 负责角色状态抽象，desktop_app 通过 QWebChannel 把状态同步到 character.html 的动画函数。</text>
+</svg>

@@ -1,0 +1,136 @@
+<svg width="1700" height="980" viewBox="0 0 1700 980" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .bg { fill: #f7f9fc; }
+      .title { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 36px; font-weight: 700; fill: #12324a; }
+      .sub { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 18px; fill: #667085; }
+      .box { stroke: #cfd9e6; stroke-width: 2; rx: 18; ry: 18; }
+      .head { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 22px; font-weight: 700; fill: #12324a; }
+      .txt { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 16px; fill: #334155; }
+      .small { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 14px; fill: #667085; }
+      .shadow { fill: #cfd8e3; opacity: 0.45; }
+      .line { stroke: #334155; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+      .dline { stroke: #64748b; stroke-width: 3; stroke-dasharray: 8 7; fill: none; marker-end: url(#arrow2); }
+      .tag { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 15px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#334155"/>
+    </marker>
+    <marker id="arrow2" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1700" height="980"/>
+
+  <rect class="shadow" x="58" y="36" width="1584" height="102" rx="22"/>
+  <rect x="50" y="28" width="1584" height="102" rx="22" fill="#ffffff" stroke="#d6deea" stroke-width="2"/>
+  <text class="title" x="88" y="74">工具执行层关系图</text>
+  <text class="sub" x="88" y="108">展示工具注册、开关控制、模块分发、依赖库和外部能力之间的关系</text>
+
+  <rect class="shadow" x="74" y="206" width="280" height="154" rx="18"/>
+  <rect class="box" x="66" y="198" width="280" height="154" fill="#eef2ff"/>
+  <text class="head" x="92" y="234">对话编排层</text>
+  <text class="txt" x="92" y="266">client_mcp.py</text>
+  <text class="txt" x="92" y="294">- 决定是否调用工具</text>
+  <text class="txt" x="92" y="322">- 接收工具返回结果</text>
+
+  <rect class="shadow" x="440" y="198" width="320" height="154" rx="18"/>
+  <rect class="box" x="432" y="190" width="320" height="154" fill="#e8f7f5"/>
+  <text class="head" x="458" y="226">工具注册与分发</text>
+  <text class="txt" x="458" y="258">tools/__init__.py</text>
+  <text class="txt" x="458" y="286">- 动态 import 各模块</text>
+  <text class="txt" x="458" y="314">- 统一 AVAILABLE_TOOLS</text>
+
+  <rect class="shadow" x="840" y="198" width="300" height="154" rx="18"/>
+  <rect class="box" x="832" y="190" width="300" height="154" fill="#fff1e7"/>
+  <text class="head" x="858" y="226">配置控制</text>
+  <text class="txt" x="858" y="258">config.json</text>
+  <text class="txt" x="858" y="286">- tools.enabled</text>
+  <text class="txt" x="858" y="314">- 按模块控制启停</text>
+
+  <rect class="shadow" x="1182" y="198" width="420" height="154" rx="18"/>
+  <rect class="box" x="1174" y="190" width="420" height="154" fill="#f8fafc"/>
+  <text class="head" x="1200" y="226">工具模块集合</text>
+  <text class="txt" x="1200" y="258">file / system / web / amap / browser / wechat / memory</text>
+  <text class="txt" x="1200" y="286">每个模块提供 AVAILABLE_TOOLS + TOOLS_DEFINITION</text>
+  <text class="txt" x="1200" y="314">输出统一结构：ok / raw_text / structured_data</text>
+
+  <rect class="shadow" x="116" y="468" width="214" height="120" rx="16"/>
+  <rect class="box" x="108" y="460" width="214" height="120" fill="#e9f2ff"/>
+  <text class="head" x="130" y="494">file_tools</text>
+  <text class="txt" x="130" y="524">read / write / list</text>
+  <text class="small" x="130" y="550">os</text>
+
+  <rect class="shadow" x="352" y="468" width="214" height="120" rx="16"/>
+  <rect class="box" x="344" y="460" width="214" height="120" fill="#e9f2ff"/>
+  <text class="head" x="366" y="494">system_tools</text>
+  <text class="txt" x="366" y="524">run_command</text>
+  <text class="small" x="366" y="550">subprocess</text>
+
+  <rect class="shadow" x="588" y="468" width="214" height="120" rx="16"/>
+  <rect class="box" x="580" y="460" width="214" height="120" fill="#e9f2ff"/>
+  <text class="head" x="602" y="494">web_tools</text>
+  <text class="txt" x="602" y="524">search / read page</text>
+  <text class="small" x="602" y="550">urllib / HTMLParser / webbrowser</text>
+
+  <rect class="shadow" x="824" y="468" width="214" height="120" rx="16"/>
+  <rect class="box" x="816" y="460" width="214" height="120" fill="#e9f2ff"/>
+  <text class="head" x="838" y="494">amap_tools</text>
+  <text class="txt" x="838" y="524">geocode / weather</text>
+  <text class="small" x="838" y="550">urllib.request / AMap REST</text>
+
+  <rect class="shadow" x="1060" y="468" width="214" height="120" rx="16"/>
+  <rect class="box" x="1052" y="460" width="214" height="120" fill="#e9f2ff"/>
+  <text class="head" x="1074" y="494">browser_tools</text>
+  <text class="txt" x="1074" y="524">open / click / search</text>
+  <text class="small" x="1074" y="550">pygetwindow / pyautogui</text>
+
+  <rect class="shadow" x="1296" y="468" width="214" height="120" rx="16"/>
+  <rect class="box" x="1288" y="460" width="214" height="120" fill="#e9f2ff"/>
+  <text class="head" x="1310" y="494">wechat_tools</text>
+  <text class="txt" x="1310" y="524">activate / send</text>
+  <text class="small" x="1310" y="550">ctypes / psutil / PIL</text>
+
+  <rect class="shadow" x="588" y="650" width="214" height="120" rx="16"/>
+  <rect class="box" x="580" y="642" width="214" height="120" fill="#f4ecff"/>
+  <text class="head" x="602" y="676">memory_tools</text>
+  <text class="txt" x="602" y="706">save / search / inject</text>
+  <text class="small" x="602" y="732">sqlite3 / FTS5 / JSONL</text>
+
+  <rect class="shadow" x="832" y="650" width="300" height="120" rx="16"/>
+  <rect class="box" x="824" y="642" width="300" height="120" fill="#fff0f2"/>
+  <text class="head" x="850" y="676">外部依赖 / 服务</text>
+  <text class="txt" x="850" y="706">OpenAI 兼容模型、DuckDuckGo、AMap、浏览器、WeChat</text>
+  <text class="small" x="850" y="732">工具模块按需访问本地或网络能力</text>
+
+  <line class="line" x1="346" y1="275" x2="432" y2="275"/>
+  <text class="small" x="352" y="255">调用</text>
+
+  <line class="dline" x1="600" y1="190" x2="600" y2="154"/>
+  <rect x="526" y="136" width="148" height="30" rx="10" fill="#f08c00"/>
+  <text class="tag" x="548" y="157">配置开关控制</text>
+
+  <line class="line" x1="760" y1="260" x2="832" y2="260"/>
+  <text class="small" x="770" y="244">启停判定</text>
+
+  <line class="line" x1="1142" y1="260" x2="1174" y2="260"/>
+  <text class="small" x="1120" y="244">装载模块</text>
+
+  <line class="line" x1="210" y1="460" x2="560" y2="344"/>
+  <line class="line" x1="438" y1="460" x2="560" y2="344"/>
+  <line class="line" x1="674" y1="460" x2="560" y2="344"/>
+  <line class="line" x1="910" y1="460" x2="560" y2="344"/>
+  <line class="line" x1="1146" y1="460" x2="560" y2="344"/>
+  <line class="line" x1="1382" y1="460" x2="560" y2="344"/>
+
+  <line class="line" x1="688" y1="642" x2="678" y2="580"/>
+  <text class="small" x="710" y="620">记忆调用</text>
+
+  <line class="dline" x1="736" y1="706" x2="824" y2="706"/>
+  <text class="small" x="756" y="688">检索外部能力</text>
+
+  <rect x="58" y="846" width="1582" height="52" rx="14" fill="#ffffff" stroke="#d6deea"/>
+  <text class="head" x="86" y="878">关系总结：</text>
+  <text class="txt" x="238" y="878">client_mcp 触发工具调用，tools/__init__.py 负责注册和分发，config.json 负责开关控制，各工具模块负责具体执行，外部依赖提供本机、网络和模型能力。</text>
+</svg>

@@ -1,0 +1,109 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .bg { fill: #f7f9fc; }
+      .title { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 38px; font-weight: 700; fill: #12324a; }
+      .sub { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 18px; fill: #667085; }
+      .box { stroke: #cfd9e6; stroke-width: 2; rx: 20; ry: 20; }
+      .head { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 24px; font-weight: 700; fill: #12324a; }
+      .txt { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 18px; fill: #334155; }
+      .note { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 20px; font-weight: 700; fill: #12324a; }
+      .note2 { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 18px; fill: #334155; }
+      .shadow { fill: #cfd8e3; opacity: 0.45; }
+      .line { stroke: #334155; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+      .arrow-label { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 15px; fill: #667085; }
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1600" height="900"/>
+
+  <rect class="shadow" x="64" y="34" width="1472" height="100" rx="24"/>
+  <rect x="56" y="26" width="1472" height="100" rx="24" fill="#ffffff" stroke="#d6deea" stroke-width="2"/>
+  <text class="title" x="94" y="70">核心服务层简化架构图</text>
+  <text class="sub" x="94" y="102">适用于论文插图：突出技术栈与调用关系</text>
+
+  <rect class="shadow" x="88" y="210" width="240" height="120" rx="18"/>
+  <rect class="box" x="80" y="202" width="240" height="120" fill="#e9f2ff"/>
+  <text class="head" x="110" y="240">桌面端 / PyQt6</text>
+  <text class="txt" x="110" y="273">网页容器</text>
+  <text class="txt" x="110" y="300">热键 / 托盘</text>
+
+  <rect class="shadow" x="386" y="190" width="300" height="160" rx="18"/>
+  <rect class="box" x="378" y="182" width="300" height="160" fill="#e8f7f5"/>
+  <text class="head" x="408" y="220">服务入口 / Flask</text>
+  <text class="txt" x="408" y="254">app.py</text>
+  <text class="txt" x="408" y="284">/chat_stream /mic /upload</text>
+  <text class="txt" x="408" y="314">/config /memory /security</text>
+
+  <rect class="shadow" x="742" y="190" width="300" height="160" rx="18"/>
+  <rect class="box" x="734" y="182" width="300" height="160" fill="#fff1e7"/>
+  <text class="head" x="764" y="220">安全层</text>
+  <text class="txt" x="764" y="254">敏感词检测</text>
+  <text class="txt" x="764" y="284">限流 / 过滤</text>
+  <text class="txt" x="764" y="314">审计日志</text>
+
+  <rect class="shadow" x="1098" y="190" width="420" height="160" rx="18"/>
+  <rect class="box" x="1090" y="182" width="420" height="160" fill="#eef2ff"/>
+  <text class="head" x="1120" y="220">对话编排 / client_mcp.py</text>
+  <text class="txt" x="1120" y="254">消息组装 + 工具决策</text>
+  <text class="txt" x="1120" y="284">OpenAI 兼容 SDK 调用</text>
+  <text class="txt" x="1120" y="314">SSE 流式返回</text>
+
+  <rect class="shadow" x="930" y="438" width="270" height="170" rx="18"/>
+  <rect class="box" x="922" y="430" width="270" height="170" fill="#f4ecff"/>
+  <text class="head" x="950" y="468">记忆层</text>
+  <text class="txt" x="950" y="502">SQLite FTS5</text>
+  <text class="txt" x="950" y="532">JSONL 持久化</text>
+  <text class="txt" x="950" y="562">检索后注入上下文</text>
+
+  <rect class="shadow" x="1250" y="438" width="260" height="170" rx="18"/>
+  <rect class="box" x="1242" y="430" width="260" height="170" fill="#f1f8e9"/>
+  <text class="head" x="1270" y="468">工具层</text>
+  <text class="txt" x="1270" y="502">文件 / 系统 / 网络</text>
+  <text class="txt" x="1270" y="532">地图 / 微信 / 浏览器</text>
+  <text class="txt" x="1270" y="562">本机能力调用</text>
+
+  <rect class="shadow" x="386" y="438" width="300" height="170" rx="18"/>
+  <rect class="box" x="378" y="430" width="300" height="170" fill="#f8fafc"/>
+  <text class="head" x="408" y="468">配置与数据</text>
+  <text class="txt" x="408" y="502">config.json / .env</text>
+  <text class="txt" x="408" y="532">chat_data / uploads</text>
+  <text class="txt" x="408" y="562">开关与运行参数</text>
+
+  <rect class="shadow" x="742" y="678" width="300" height="130" rx="18"/>
+  <rect class="box" x="734" y="670" width="300" height="130" fill="#fff0f2"/>
+  <text class="head" x="764" y="710">模型服务</text>
+  <text class="txt" x="764" y="742">OpenAI 兼容接口</text>
+  <text class="txt" x="764" y="772">API Key / Base URL</text>
+
+  <line class="line" x1="320" y1="262" x2="378" y2="262"/>
+  <text class="arrow-label" x="330" y="244">本地 Web</text>
+
+  <line class="line" x1="678" y1="262" x2="734" y2="262"/>
+  <text class="arrow-label" x="688" y="244">请求校验</text>
+
+  <line class="line" x1="1042" y1="262" x2="1090" y2="262"/>
+  <text class="arrow-label" x="1050" y="244">进入编排</text>
+
+  <line class="line" x1="1090" y1="314" x2="1056" y2="430"/>
+  <text class="arrow-label" x="1036" y="390">上下文</text>
+
+  <line class="line" x1="1310" y1="314" x2="1370" y2="430"/>
+  <text class="arrow-label" x="1360" y="390">按需调用</text>
+
+  <line class="line" x1="1420" y1="590" x2="880" y2="670"/>
+  <text class="arrow-label" x="1120" y="640">模型调用</text>
+
+  <line class="line" x1="530" y1="430" x2="530" y2="342"/>
+  <text class="arrow-label" x="548" y="386">配置控制</text>
+
+  <line class="line" x1="930" y1="510" x2="858" y2="510"/>
+  <text class="arrow-label" x="878" y="492">检索</text>
+
+  <rect x="56" y="842" width="1472" height="34" rx="12" fill="#ffffff" stroke="#d6deea"/>
+  <text class="note" x="84" y="865">调用链：</text>
+  <text class="note2" x="172" y="865">PyQt6 → Flask → 安全层 → 对话编排 → 工具层 / 记忆层 → 模型服务 → 返回前端</text>
+</svg>

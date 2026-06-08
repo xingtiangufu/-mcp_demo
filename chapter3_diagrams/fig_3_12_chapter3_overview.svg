@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2260" height="1360" viewBox="0 0 2260 1360">
+<defs>
+<style>
+.title{font:700 28px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#2b2348;}
+.cap{font:600 17px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#4d4472;}
+.nodeTitle{font:700 16px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#2f2752;}
+.nodeText{font:13px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#413b63;}
+.edgeText{font:12px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#5a527f;}
+.note{font:14px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#433d67;}
+</style>
+<filter id="shadow" x="-20%" y="-20%" width="160%" height="160%">
+<feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#b5a7eb" flood-opacity="0.20"/>
+</filter>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+<path d="M0,0 L10,5 L0,10 z" fill="#4f5875"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="2260" height="1360" fill="#ffffff"/>
+<text class="title" x="40" y="50">图3-12 第三章核心工程链路总览图</text>
+<text class="cap" x="40" y="82">将 3.2-3.6 五层能力合并展示，突出主调用链、横向支撑层与关键技术节点之间的协同关系</text>
+<rect x="70" y="300" width="220" height="104" rx="16" fill="#eef7ff" stroke="#6a98d5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="84" y="324">用户请求</text>
+<text class="nodeText" x="84" y="346">文本输入</text>
+<text class="nodeText" x="84" y="364">语音输入</text>
+<text class="nodeText" x="84" y="382">图像输入</text>
+<rect x="340" y="210" width="300" height="138" rx="16" fill="#e2d6ff" stroke="#6f5cc1" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="354" y="234">3.2 用户交互层</text>
+<text class="nodeText" x="354" y="256">DesktopController</text>
+<text class="nodeText" x="354" y="274">QWebChannel</text>
+<text class="nodeText" x="354" y="292">/mic_* 接口</text>
+<text class="nodeText" x="354" y="310">Edge TTS / Style-Bert-VITS2</text>
+<text class="nodeText" x="354" y="328">桌面宿主 + 前端桥接 + 语音闭环</text>
+<rect x="330" y="420" width="220" height="112" rx="16" fill="#ece4ff" stroke="#7b69c7" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="344" y="444">桌面宿主技术</text>
+<text class="nodeText" x="344" y="466">窗口 / 托盘 / 热键</text>
+<text class="nodeText" x="344" y="484">桌面角色状态管理</text>
+<rect x="580" y="420" width="220" height="112" rx="16" fill="#ece4ff" stroke="#7b69c7" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="594" y="444">语音技术</text>
+<text class="nodeText" x="594" y="466">录音识别接口</text>
+<text class="nodeText" x="594" y="484">本地播报引擎</text>
+<rect x="760" y="210" width="300" height="138" rx="16" fill="#e2d6ff" stroke="#6f5cc1" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="774" y="234">3.3 服务接口层</text>
+<text class="nodeText" x="774" y="256">Flask + HTTP</text>
+<text class="nodeText" x="774" y="274">/chat_stream</text>
+<text class="nodeText" x="774" y="292">/memory/*</text>
+<text class="nodeText" x="774" y="310">/security/*</text>
+<text class="nodeText" x="774" y="328">SSE 流式响应</text>
+<rect x="760" y="420" width="220" height="112" rx="16" fill="#ece4ff" stroke="#7b69c7" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="774" y="444">接口技术</text>
+<text class="nodeText" x="774" y="466">请求标准化</text>
+<text class="nodeText" x="774" y="484">记忆管理接口</text>
+<text class="nodeText" x="774" y="502">安全控制接口</text>
+<rect x="1000" y="420" width="220" height="130" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1014" y="444">关键代码</text>
+<text class="nodeText" x="1014" y="466">chat_stream_route()</text>
+<text class="nodeText" x="1014" y="484">memory_list()/delete()/clear()</text>
+<text class="nodeText" x="1014" y="502">security_status()/reload()</text>
+<rect x="1180" y="210" width="300" height="138" rx="16" fill="#e2d6ff" stroke="#6f5cc1" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1194" y="234">3.4 模型调度层</text>
+<text class="nodeText" x="1194" y="256">意图分流</text>
+<text class="nodeText" x="1194" y="274">任务分段</text>
+<text class="nodeText" x="1194" y="292">多步规划</text>
+<text class="nodeText" x="1194" y="310">链路执行 + 风险确认</text>
+<rect x="1180" y="420" width="220" height="112" rx="16" fill="#ece4ff" stroke="#7b69c7" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1194" y="444">调度技术</text>
+<text class="nodeText" x="1194" y="466">规则优先</text>
+<text class="nodeText" x="1194" y="484">状态维护</text>
+<text class="nodeText" x="1194" y="502">断点恢复</text>
+<rect x="1420" y="420" width="220" height="130" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1434" y="444">关键代码</text>
+<text class="nodeText" x="1434" y="466">_local_intent_resolution()</text>
+<text class="nodeText" x="1434" y="484">_final_plan_tool_chain()</text>
+<text class="nodeText" x="1434" y="502">_maybe_prepare_high_risk_action()</text>
+<text class="nodeText" x="1434" y="520">_continue_resumable_chain()</text>
+<rect x="1600" y="210" width="300" height="138" rx="16" fill="#e2d6ff" stroke="#6f5cc1" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1614" y="234">3.5 工具执行层</text>
+<text class="nodeText" x="1614" y="256">长期记忆</text>
+<text class="nodeText" x="1614" y="274">微信自动化</text>
+<text class="nodeText" x="1614" y="292">文件工具</text>
+<text class="nodeText" x="1614" y="310">联网搜索</text>
+<text class="nodeText" x="1614" y="328">地图路线</text>
+<rect x="1600" y="420" width="220" height="130" rx="16" fill="#ece4ff" stroke="#7b69c7" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1614" y="444">工具技术</text>
+<text class="nodeText" x="1614" y="466">外部动作执行</text>
+<text class="nodeText" x="1614" y="484">模块化工具边界</text>
+<text class="nodeText" x="1614" y="502">统一工具入口</text>
+<rect x="1840" y="420" width="240" height="148" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1854" y="444">关键代码</text>
+<text class="nodeText" x="1854" y="466">memory_search()</text>
+<text class="nodeText" x="1854" y="484">wechat_open_contact()</text>
+<text class="nodeText" x="1854" y="502">write_file()</text>
+<text class="nodeText" x="1854" y="520">web_search()</text>
+<text class="nodeText" x="1854" y="538">amap_route_plan()</text>
+<rect x="1980" y="300" width="210" height="104" rx="16" fill="#eef7ff" stroke="#6a98d5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1994" y="324">结果回传</text>
+<text class="nodeText" x="1994" y="346">文本回复</text>
+<text class="nodeText" x="1994" y="364">工具结果</text>
+<text class="nodeText" x="1994" y="382">语音播报反馈</text>
+<rect x="680" y="760" width="360" height="138" rx="16" fill="#e2d6ff" stroke="#6f5cc1" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="694" y="784">3.6 安全与数据层</text>
+<text class="nodeText" x="694" y="806">security_check()</text>
+<text class="nodeText" x="694" y="824">_check_rate_limit()</text>
+<text class="nodeText" x="694" y="842">_check_content()</text>
+<text class="nodeText" x="694" y="860">_fuzzy_match()</text>
+<text class="nodeText" x="694" y="878">security_audit.log</text>
+<rect x="1120" y="760" width="360" height="138" rx="16" fill="#e2d6ff" stroke="#6f5cc1" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1134" y="784">长期记忆数据支撑</text>
+<text class="nodeText" x="1134" y="806">_get_db() / _init_db()</text>
+<text class="nodeText" x="1134" y="824">JSONL 原始记录</text>
+<text class="nodeText" x="1134" y="842">SQLite memories</text>
+<text class="nodeText" x="1134" y="860">SQLite FTS5</text>
+<rect x="1560" y="790" width="500" height="120" rx="16" fill="#eef7ff" stroke="#6a98d5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1574" y="814">横向支撑关系</text>
+<text class="nodeText" x="1574" y="836">安全层向接口层和执行层提供风控约束</text>
+<text class="nodeText" x="1574" y="854">数据层向记忆工具和调度上下文提供持久化支撑</text>
+<text class="nodeText" x="1574" y="872">两者共同保证本地智能体可控、可追溯、可持续运行</text>
+<path d="M 290.0,352.0 C 332.0,352.0 298.0,279.0 340.0,279.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="315.0" y="307.5">交互进入</text>
+<path d="M 640.0,279.0 C 682.0,279.0 718.0,279.0 760.0,279.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="700.0" y="271.0">转服务请求</text>
+<path d="M 1060.0,279.0 C 1102.0,279.0 1138.0,279.0 1180.0,279.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1120.0" y="271.0">标准化后进入调度</text>
+<path d="M 1480.0,279.0 C 1522.0,279.0 1558.0,279.0 1600.0,279.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1540.0" y="271.0">需要执行时调用工具</text>
+<path d="M 1900.0,279.0 C 1942.0,279.0 1938.0,352.0 1980.0,352.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1940.0" y="307.5">执行结果</text>
+<path d="M 1980.0,352.0 C 1720.0,352.0 900.0,279.0 640.0,279.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text class="edgeText" text-anchor="middle" x="1310.0" y="307.5">界面显示 / 语音播报</text>
+<path d="M 490.0,348.0 C 490.0,390.0 440.0,378.0 440.0,420.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="465.0" y="376.0">宿主能力</text>
+<path d="M 490.0,348.0 C 490.0,390.0 690.0,378.0 690.0,420.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="590.0" y="376.0">语音能力</text>
+<path d="M 910.0,348.0 C 910.0,390.0 870.0,378.0 870.0,420.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="890.0" y="376.0">接口技术</text>
+<path d="M 910.0,348.0 C 910.0,390.0 1110.0,378.0 1110.0,420.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1010.0" y="376.0">接口代码</text>
+<path d="M 980.0,476.0 C 1022.0,476.0 958.0,485.0 1000.0,485.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text class="edgeText" text-anchor="middle" x="990.0" y="472.5">由代码实现</text>
+<path d="M 1330.0,348.0 C 1330.0,390.0 1290.0,378.0 1290.0,420.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1310.0" y="376.0">调度技术</text>
+<path d="M 1330.0,348.0 C 1330.0,390.0 1530.0,378.0 1530.0,420.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1430.0" y="376.0">调度代码</text>
+<path d="M 1400.0,476.0 C 1442.0,476.0 1378.0,485.0 1420.0,485.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text class="edgeText" text-anchor="middle" x="1410.0" y="472.5">由代码实现</text>
+<path d="M 1750.0,348.0 C 1750.0,390.0 1710.0,378.0 1710.0,420.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1730.0" y="376.0">工具技术</text>
+<path d="M 1750.0,348.0 C 1750.0,390.0 1960.0,378.0 1960.0,420.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1855.0" y="376.0">工具代码</text>
+<path d="M 1820.0,485.0 C 1862.0,485.0 1798.0,494.0 1840.0,494.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text class="edgeText" text-anchor="middle" x="1830.0" y="481.5">由代码实现</text>
+<path d="M 860.0,760.0 C 860.0,580.0 910.0,528.0 910.0,348.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text class="edgeText" text-anchor="middle" x="885.0" y="546.0">接口安全检查</text>
+<path d="M 860.0,760.0 C 860.0,540.0 1750.0,568.0 1750.0,348.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text class="edgeText" text-anchor="middle" x="1305.0" y="546.0">高风险动作约束</text>
+<path d="M 1300.0,760.0 C 1300.0,560.0 1330.0,548.0 1330.0,348.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text class="edgeText" text-anchor="middle" x="1315.0" y="546.0">记忆注入与状态复用</text>
+<path d="M 1300.0,760.0 C 1300.0,610.0 1750.0,498.0 1750.0,348.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text class="edgeText" text-anchor="middle" x="1525.0" y="546.0">长期记忆读写</text>
+<path d="M 1040.0,829.0 C 1082.0,829.0 1078.0,829.0 1120.0,829.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text class="edgeText" text-anchor="middle" x="1080.0" y="821.0">共同构成底层运行保障</text>
+<text class="note" text-anchor="middle" x="1130" y="1300">系统主链围绕“用户交互 - 接口标准化 - 调度决策 - 工具执行 - 结果回传”展开，安全与数据层提供横向支撑。</text>
+</svg>

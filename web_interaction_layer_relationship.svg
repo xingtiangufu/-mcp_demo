@@ -1,0 +1,151 @@
+<svg width="1800" height="980" viewBox="0 0 1800 980" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .bg { fill: #f7f9fc; }
+      .title { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 36px; font-weight: 700; fill: #12324a; }
+      .sub { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 18px; fill: #667085; }
+      .box { stroke: #cfd9e6; stroke-width: 2; rx: 18; ry: 18; }
+      .head { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 22px; font-weight: 700; fill: #12324a; }
+      .txt { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 16px; fill: #334155; }
+      .small { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 14px; fill: #667085; }
+      .shadow { fill: #cfd8e3; opacity: 0.45; }
+      .line { stroke: #334155; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+      .dline { stroke: #64748b; stroke-width: 3; stroke-dasharray: 8 7; fill: none; marker-end: url(#arrow2); }
+      .tag { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 14px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#334155"/>
+    </marker>
+    <marker id="arrow2" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1800" height="980"/>
+
+  <rect class="shadow" x="56" y="34" width="1688" height="102" rx="22"/>
+  <rect x="48" y="26" width="1688" height="102" rx="22" fill="#ffffff" stroke="#d6deea" stroke-width="2"/>
+  <text class="title" x="86" y="74">Web 交互层关系图</text>
+  <text class="sub" x="86" y="108">展示 Qt 容器、原生前端、浏览器能力和 Flask 接口之间的调用关系</text>
+
+  <rect class="shadow" x="84" y="206" width="270" height="154" rx="18"/>
+  <rect class="box" x="76" y="198" width="270" height="154" fill="#eef2ff"/>
+  <text class="head" x="102" y="234">桌面宿主</text>
+  <text class="txt" x="102" y="266">PyQt6 + QWebEngineView</text>
+  <text class="txt" x="102" y="294">QWebChannel / QWebEngineScript</text>
+  <text class="small" x="102" y="322">负责加载网页并提供桌面容器</text>
+
+  <rect class="shadow" x="418" y="206" width="290" height="154" rx="18"/>
+  <rect class="box" x="410" y="198" width="290" height="154" fill="#e8f7f5"/>
+  <text class="head" x="436" y="234">Web 页面结构</text>
+  <text class="txt" x="436" y="266">HTML</text>
+  <text class="txt" x="436" y="294">index.html / upload.html / character.html</text>
+  <text class="small" x="436" y="322">定义聊天区、上传区、角色区等骨架</text>
+
+  <rect class="shadow" x="760" y="206" width="290" height="154" rx="18"/>
+  <rect class="box" x="752" y="198" width="290" height="154" fill="#fff1e7"/>
+  <text class="head" x="778" y="234">表现层</text>
+  <text class="txt" x="778" y="266">CSS</text>
+  <text class="txt" x="778" y="294">主题 / 弹窗 / 动画 / 拖拽高亮</text>
+  <text class="small" x="778" y="322">控制视觉风格与交互反馈</text>
+
+  <rect class="shadow" x="1102" y="206" width="320" height="154" rx="18"/>
+  <rect class="box" x="1094" y="198" width="320" height="154" fill="#f4ecff"/>
+  <text class="head" x="1120" y="234">行为层</text>
+  <text class="txt" x="1120" y="266">JavaScript</text>
+  <text class="txt" x="1120" y="294">事件绑定 / DOM 更新 / 状态管理</text>
+  <text class="small" x="1120" y="322">把用户操作转换为接口请求</text>
+
+  <rect class="shadow" x="1460" y="206" width="246" height="154" rx="18"/>
+  <rect class="box" x="1452" y="198" width="246" height="154" fill="#f1f8e9"/>
+  <text class="head" x="1478" y="234">浏览器原生能力</text>
+  <text class="txt" x="1478" y="266">fetch / FormData</text>
+  <text class="txt" x="1478" y="294">SpeechSynthesis</text>
+  <text class="small" x="1478" y="322">文件上传、语音播报、异步通信</text>
+
+  <rect class="shadow" x="156" y="488" width="300" height="148" rx="18"/>
+  <rect class="box" x="148" y="480" width="300" height="148" fill="#e9f2ff"/>
+  <text class="head" x="174" y="516">主页面入口</text>
+  <text class="txt" x="174" y="548">聊天、语音、附件、工具、记忆</text>
+  <text class="txt" x="174" y="576">通过 fetch 调用后端接口</text>
+  <text class="small" x="174" y="604">用户主要操作入口</text>
+
+  <rect class="shadow" x="532" y="488" width="300" height="148" rx="18"/>
+  <rect class="box" x="524" y="480" width="300" height="148" fill="#f8fafc"/>
+  <text class="head" x="550" y="516">文件上传页</text>
+  <text class="txt" x="550" y="548">upload.html</text>
+  <text class="txt" x="550" y="576">拖拽上传 / 列表 / 删除 / 下载</text>
+  <text class="small" x="550" y="604">以 FormData 发送文件</text>
+
+  <rect class="shadow" x="908" y="488" width="300" height="148" rx="18"/>
+  <rect class="box" x="900" y="480" width="300" height="148" fill="#f4ecff"/>
+  <text class="head" x="926" y="516">角色展示页</text>
+  <text class="txt" x="926" y="548">character.html</text>
+  <text class="txt" x="926" y="576">立绘状态切换 / 动画控制</text>
+  <text class="small" x="926" y="604">由 JS 调用状态函数驱动</text>
+
+  <rect class="shadow" x="1284" y="488" width="350" height="148" rx="18"/>
+  <rect class="box" x="1276" y="480" width="350" height="148" fill="#fff0f2"/>
+  <text class="head" x="1302" y="516">后端接口层</text>
+  <text class="txt" x="1302" y="548">Flask / app.py</text>
+  <text class="txt" x="1302" y="576">/chat_stream /mic_* /upload /memory /config</text>
+  <text class="small" x="1302" y="604">接收前端请求并返回 JSON / SSE</text>
+
+  <rect class="shadow" x="122" y="742" width="296" height="122" rx="16"/>
+  <rect class="box" x="114" y="734" width="296" height="122" fill="#e8f7f5"/>
+  <text class="head" x="140" y="768">DOM / 事件系统</text>
+  <text class="txt" x="140" y="800">click / input / drag / keydown</text>
+  <text class="small" x="140" y="828">驱动按钮、输入框和拖拽交互</text>
+
+  <rect class="shadow" x="458" y="742" width="296" height="122" rx="16"/>
+  <rect class="box" x="450" y="734" width="296" height="122" fill="#e9f2ff"/>
+  <text class="head" x="476" y="768">多媒体能力</text>
+  <text class="txt" x="476" y="800">Web Speech API / TTS</text>
+  <text class="small" x="476" y="828">页面端语音播报</text>
+
+  <rect class="shadow" x="794" y="742" width="296" height="122" rx="16"/>
+  <rect class="box" x="786" y="734" width="296" height="122" fill="#f1f8e9"/>
+  <text class="head" x="812" y="768">数据交换</text>
+  <text class="txt" x="812" y="800">JSON / FormData / SSE</text>
+  <text class="small" x="812" y="828">统一前后端通信格式</text>
+
+  <rect class="shadow" x="1130" y="742" width="332" height="122" rx="16"/>
+  <rect class="box" x="1122" y="734" width="332" height="122" fill="#fff1e7"/>
+  <text class="head" x="1148" y="768">页面与宿主桥接</text>
+  <text class="txt" x="1148" y="800">QWebChannel + 注入脚本</text>
+  <text class="small" x="1148" y="828">页面脚本与 Qt 宿主通信</text>
+
+  <line class="line" x1="346" y1="275" x2="410" y2="275"/>
+  <text class="small" x="350" y="255">加载页面</text>
+
+  <line class="line" x1="700" y1="275" x2="752" y2="275"/>
+  <text class="small" x="706" y="255">定义样式</text>
+
+  <line class="line" x1="1042" y1="275" x2="1094" y2="275"/>
+  <text class="small" x="1048" y="255">实现交互</text>
+
+  <line class="line" x1="1424" y1="275" x2="1452" y2="275"/>
+  <text class="small" x="1410" y="255">调用浏览器原生 API</text>
+
+  <line class="line" x1="260" y1="480" x2="260" y2="352"/>
+  <line class="line" x1="638" y1="480" x2="638" y2="352"/>
+  <line class="line" x1="1010" y1="480" x2="1010" y2="352"/>
+  <line class="line" x1="1450" y1="480" x2="1450" y2="352"/>
+  <text class="small" x="1370" y="414">用户操作最终落到后端接口</text>
+
+  <line class="dline" x1="260" y1="734" x2="260" y2="636"/>
+  <text class="small" x="278" y="690">事件触发</text>
+
+  <line class="dline" x1="606" y1="734" x2="606" y2="636"/>
+  <text class="small" x="624" y="690">文件选择 / 拖拽</text>
+
+  <line class="dline" x1="942" y1="734" x2="942" y2="636"/>
+  <text class="small" x="960" y="690">立绘状态更新</text>
+
+  <line class="dline" x1="1290" y1="734" x2="1290" y2="636"/>
+  <text class="small" x="1308" y="690">桥接宿主能力</text>
+
+  <rect x="48" y="884" width="1688" height="54" rx="14" fill="#ffffff" stroke="#d6deea"/>
+  <text class="head" x="78" y="918">关系总结：</text>
+  <text class="txt" x="228" y="918">PyQt6 负责宿主容器，HTML/CSS/JS 负责页面实现，fetch/FormData/SpeechSynthesis 负责浏览器能力调用，Flask 负责后端接口与业务处理，QWebChannel 负责页面与宿主桥接。</text>
+</svg>

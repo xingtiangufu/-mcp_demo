@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1280" viewBox="0 0 2100 1280">
+<defs>
+<style>
+.title{font:700 28px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#2b2348;}
+.cap{font:600 17px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#4d4472;}
+.nodeTitle{font:700 16px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#2f2752;}
+.nodeText{font:13px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#413b63;}
+.edgeText{font:12px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#5a527f;}
+.note{font:14px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#433d67;}
+</style>
+<filter id="shadow" x="-20%" y="-20%" width="160%" height="160%">
+<feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#b5a7eb" flood-opacity="0.20"/>
+</filter>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+<path d="M0,0 L10,5 L0,10 z" fill="#4f5875"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="2100" height="1280" fill="#ffffff"/>
+<text class="title" x="40" y="50">图3-8 服务接口层技术构成与关系图</text>
+<text class="cap" x="40" y="82">面向工程实践文档，突出“接口技术 - 代码实现 - 请求流转 - 能力依赖”四类关系</text>
+<rect x="930" y="70" width="240" height="86" rx="16" fill="#e2d6ff" stroke="#6f5cc1" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="944" y="94">服务接口层</text>
+<text class="nodeText" x="944" y="116">前端请求标准化</text>
+<text class="nodeText" x="944" y="134">本地 HTTP 边界</text>
+<text class="nodeText" x="944" y="152">流式输出统一入口</text>
+<rect x="90" y="120" width="250" height="96" rx="16" fill="#eef7ff" stroke="#6a98d5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="104" y="144">前端请求源</text>
+<text class="nodeText" x="104" y="166">Web 页面 / 桌面宿主</text>
+<text class="nodeText" x="104" y="184">fetch / JSON POST</text>
+<text class="nodeText" x="104" y="202">通过接口层访问后端</text>
+<rect x="220" y="310" width="250" height="104" rx="16" fill="#ece4ff" stroke="#7b69c7" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="234" y="334">技术A：对话主入口</text>
+<text class="nodeText" x="234" y="356">统一承接文本与图像对话</text>
+<text class="nodeText" x="234" y="374">完成解析、预处理、安全检查</text>
+<text class="nodeText" x="234" y="392">以 SSE 持续回传执行结果</text>
+<rect x="120" y="500" width="230" height="94" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="134" y="524">_json_body()</text>
+<text class="nodeText" x="134" y="546">app.py</text>
+<text class="nodeText" x="134" y="564">解析 JSON 请求体</text>
+<text class="nodeText" x="134" y="582">提供 message / image 参数</text>
+<rect x="390" y="500" width="230" height="94" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="404" y="524">inject_emotion_tag()</text>
+<text class="nodeText" x="404" y="546">app.py</text>
+<text class="nodeText" x="404" y="564">注入情绪标签</text>
+<text class="nodeText" x="404" y="582">补充对话输入语气</text>
+<rect x="650" y="500" width="230" height="94" rx="16" fill="#fff5f0" stroke="#db9071" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="664" y="524">security_check()</text>
+<text class="nodeText" x="664" y="546">security_server.py</text>
+<text class="nodeText" x="664" y="564">接口层输入风控</text>
+<text class="nodeText" x="664" y="582">拦截危险请求</text>
+<rect x="180" y="660" width="260" height="112" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="194" y="684">chat_stream_route()</text>
+<text class="nodeText" x="194" y="706">app.py</text>
+<text class="nodeText" x="194" y="724">POST /chat_stream</text>
+<text class="nodeText" x="194" y="742">组织 generate() 流式响应</text>
+<text class="nodeText" x="194" y="760">返回 text/event-stream</text>
+<rect x="490" y="660" width="240" height="112" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="504" y="684">generate()</text>
+<text class="nodeText" x="504" y="706">app.py 内部生成器</text>
+<text class="nodeText" x="504" y="724">逐条 yield SSE 事件</text>
+<text class="nodeText" x="504" y="742">异常时回退友好回复</text>
+<rect x="780" y="660" width="250" height="112" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="794" y="684">stream_with_context()</text>
+<text class="nodeText" x="794" y="706">Flask 流式上下文</text>
+<text class="nodeText" x="794" y="724">保证请求上下文持续有效</text>
+<text class="nodeText" x="794" y="742">驱动前端实时接收</text>
+<rect x="1080" y="660" width="240" height="112" rx="16" fill="#eef7ff" stroke="#6a98d5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1094" y="684">chat_stream()</text>
+<text class="nodeText" x="1094" y="706">client_mcp.py</text>
+<text class="nodeText" x="1094" y="724">进入模型调度链路</text>
+<text class="nodeText" x="1094" y="742">产出 thinking / tool / done</text>
+<rect x="820" y="260" width="260" height="104" rx="16" fill="#ece4ff" stroke="#7b69c7" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="834" y="284">技术B：记忆管理接口</text>
+<text class="nodeText" x="834" y="306">将长期记忆管理能力 HTTP 化</text>
+<text class="nodeText" x="834" y="324">面向前端可视化列表与删除操作</text>
+<text class="nodeText" x="834" y="342">保持与检索链路解耦</text>
+<rect x="820" y="430" width="220" height="112" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="834" y="454">memory_list()</text>
+<text class="nodeText" x="834" y="476">GET /memory/list</text>
+<text class="nodeText" x="834" y="494">加载 JSONL</text>
+<text class="nodeText" x="834" y="512">返回记忆条目列表</text>
+<rect x="1070" y="430" width="220" height="112" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1084" y="454">memory_delete()</text>
+<text class="nodeText" x="1084" y="476">POST /memory/delete</text>
+<text class="nodeText" x="1084" y="494">改写 JSONL</text>
+<text class="nodeText" x="1084" y="512">同步删除 SQLite 记录</text>
+<rect x="1320" y="430" width="220" height="112" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1334" y="454">memory_clear()</text>
+<text class="nodeText" x="1334" y="476">POST /memory/clear</text>
+<text class="nodeText" x="1334" y="494">清空 JSONL</text>
+<text class="nodeText" x="1334" y="512">清空 memories / memory_fts</text>
+<rect x="1550" y="600" width="260" height="112" rx="16" fill="#eef7ff" stroke="#6a98d5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1564" y="624">memory_tools + SQLite/JSONL</text>
+<text class="nodeText" x="1564" y="646">tools/memory_tools.py</text>
+<text class="nodeText" x="1564" y="664">长期记忆原始记录与索引</text>
+<text class="nodeText" x="1564" y="682">被接口层管理接口访问</text>
+<rect x="1400" y="260" width="260" height="104" rx="16" fill="#ece4ff" stroke="#7b69c7" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1414" y="284">技术C：安全控制接口</text>
+<text class="nodeText" x="1414" y="306">面向运维与调试暴露状态能力</text>
+<text class="nodeText" x="1414" y="324">支持安全状态查询与热重载</text>
+<text class="nodeText" x="1414" y="342">不直接侵入业务逻辑</text>
+<rect x="1370" y="430" width="220" height="96" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1384" y="454">security_status()</text>
+<text class="nodeText" x="1384" y="476">GET /security/status</text>
+<text class="nodeText" x="1384" y="494">返回当前安全模块状态</text>
+<rect x="1620" y="430" width="220" height="96" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1634" y="454">security_reload()</text>
+<text class="nodeText" x="1634" y="476">POST /security/reload</text>
+<text class="nodeText" x="1634" y="494">触发 reload_security_config()</text>
+<rect x="1710" y="620" width="250" height="112" rx="16" fill="#eef7ff" stroke="#6a98d5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1724" y="644">security_server.py</text>
+<text class="nodeText" x="1724" y="666">get_security_status()</text>
+<text class="nodeText" x="1724" y="684">reload_security_config()</text>
+<text class="nodeText" x="1724" y="702">统一安全配置中心</text>
+<rect x="1810" y="180" width="220" height="96" rx="16" fill="#eef7ff" stroke="#6a98d5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1824" y="204">前端接收结果</text>
+<text class="nodeText" x="1824" y="226">SSE 消费事件</text>
+<text class="nodeText" x="1824" y="244">刷新消息 / 状态 / 记忆页</text>
+<path d="M 340.0,168.0 C 505.2,168.0 764.8,113.0 930.0,113.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="635.0" y="132.5">请求进入</text>
+<path d="M 930.0,113.0 C 874.8,113.0 345.0,254.8 345.0,310.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="637.5" y="203.5">对话入口</text>
+<path d="M 1050.0,156.0 C 1050.0,198.0 950.0,218.0 950.0,260.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1000.0" y="200.0">记忆管理</text>
+<path d="M 1170.0,113.0 C 1212.0,113.0 1530.0,218.0 1530.0,260.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1350.0" y="178.5">安全控制</text>
+<path d="M 345.0,414.0 C 345.0,456.0 235.0,458.0 235.0,500.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="290.0" y="449.0">解析体</text>
+<path d="M 345.0,414.0 C 345.0,456.0 505.0,458.0 505.0,500.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="425.0" y="449.0">预处理</text>
+<path d="M 345.0,414.0 C 345.0,456.0 765.0,458.0 765.0,500.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="555.0" y="449.0">风控</text>
+<path d="M 235.0,594.0 C 235.0,636.0 310.0,618.0 310.0,660.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path d="M 505.0,594.0 C 505.0,636.0 310.0,618.0 310.0,660.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path d="M 765.0,594.0 C 765.0,636.0 310.0,618.0 310.0,660.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path d="M 440.0,716.0 C 482.0,716.0 448.0,716.0 490.0,716.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="465.0" y="708.0">内部生成</text>
+<path d="M 730.0,716.0 C 772.0,716.0 738.0,716.0 780.0,716.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="755.0" y="708.0">包装流</text>
+<path d="M 1030.0,716.0 C 1072.0,716.0 1038.0,716.0 1080.0,716.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1055.0" y="708.0">调度事件源</text>
+<path d="M 1030.0,716.0 C 1150.0,716.0 1690.0,228.0 1810.0,228.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1420.0" y="464.0">SSE 推送</text>
+<path d="M 950.0,364.0 C 950.0,406.0 930.0,388.0 930.0,430.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="940.0" y="389.0">列表</text>
+<path d="M 950.0,364.0 C 950.0,406.0 1180.0,388.0 1180.0,430.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1065.0" y="389.0">删除</text>
+<path d="M 950.0,364.0 C 950.0,406.0 1430.0,388.0 1430.0,430.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1190.0" y="389.0">清空</text>
+<path d="M 1040.0,486.0 C 1182.8,486.0 1407.2,656.0 1550.0,656.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1295.0" y="563.0">读取</text>
+<path d="M 1290.0,486.0 C 1362.8,486.0 1477.2,656.0 1550.0,656.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1420.0" y="563.0">重写+删库</text>
+<path d="M 1540.0,486.0 C 1582.0,486.0 1508.0,656.0 1550.0,656.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1545.0" y="563.0">全量清空</text>
+<path d="M 1530.0,364.0 C 1530.0,406.0 1480.0,388.0 1480.0,430.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1505.0" y="389.0">状态查询</text>
+<path d="M 1530.0,364.0 C 1530.0,406.0 1730.0,388.0 1730.0,430.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1630.0" y="389.0">热重载</text>
+<path d="M 1480.0,526.0 C 1480.0,568.0 1835.0,578.0 1835.0,620.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1657.5" y="565.0">读取状态</text>
+<path d="M 1730.0,526.0 C 1730.0,568.0 1835.0,578.0 1835.0,620.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1782.5" y="565.0">刷新配置</text>
+<path d="M 1710.0,676.0 C 1540.0,676.0 1050.0,547.0 880.0,547.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text class="edgeText" text-anchor="middle" x="1295.0" y="603.5">为对话接口提供风控</text>
+<text class="note" text-anchor="middle" x="1050" y="1185">接口层把前端操作收敛为稳定的本地 HTTP 服务边界，再分别连接调度、记忆与安全模块。</text>
+</svg>

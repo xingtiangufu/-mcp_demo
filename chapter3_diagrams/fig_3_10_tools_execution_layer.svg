@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2220" height="1380" viewBox="0 0 2220 1380">
+<defs>
+<style>
+.title{font:700 28px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#2b2348;}
+.cap{font:600 17px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#4d4472;}
+.nodeTitle{font:700 16px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#2f2752;}
+.nodeText{font:13px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#413b63;}
+.edgeText{font:12px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#5a527f;}
+.note{font:14px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#433d67;}
+</style>
+<filter id="shadow" x="-20%" y="-20%" width="160%" height="160%">
+<feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#b5a7eb" flood-opacity="0.20"/>
+</filter>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+<path d="M0,0 L10,5 L0,10 z" fill="#4f5875"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="2220" height="1380" fill="#ffffff"/>
+<text class="title" x="40" y="50">图3-10 工具执行层技术构成与关系图</text>
+<text class="cap" x="40" y="82">以统一调用入口串联五类工具模块，强调“技术能力 - 关键代码 - 工具间依赖关系”</text>
+<rect x="980" y="60" width="260" height="86" rx="16" fill="#e2d6ff" stroke="#6f5cc1" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="994" y="84">工具执行层</text>
+<text class="nodeText" x="994" y="106">把调度决策落为真实动作</text>
+<text class="nodeText" x="994" y="124">多工具模块解耦组合</text>
+<rect x="950" y="210" width="320" height="112" rx="16" fill="#eef7ff" stroke="#6a98d5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="964" y="234">_run_tool_step() / 工具注册表</text>
+<text class="nodeText" x="964" y="256">client_mcp.py</text>
+<text class="nodeText" x="964" y="274">统一工具分发入口</text>
+<text class="nodeText" x="964" y="292">根据 name 调度不同模块</text>
+<rect x="120" y="240" width="260" height="104" rx="16" fill="#ece4ff" stroke="#7b69c7" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="134" y="264">技术A：长期记忆工具</text>
+<text class="nodeText" x="134" y="286">承接记忆写入、检索、注入与会话压缩</text>
+<text class="nodeText" x="134" y="304">支撑个性化与跨轮持续上下文</text>
+<rect x="70" y="430" width="220" height="112" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="84" y="454">memory_save()</text>
+<text class="nodeText" x="84" y="476">写入 JSONL + SQLite</text>
+<text class="nodeText" x="84" y="494">规范化内容/标签/重要度</text>
+<rect x="320" y="430" width="220" height="130" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="334" y="454">memory_search()</text>
+<text class="nodeText" x="334" y="476">FTS + TF-IDF + 时间衰减</text>
+<text class="nodeText" x="334" y="494">按综合相关度返回记忆</text>
+<rect x="70" y="620" width="220" height="112" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="84" y="644">memory_inject_context()</text>
+<text class="nodeText" x="84" y="666">自动挑选相关历史记忆</text>
+<text class="nodeText" x="84" y="684">生成注入式上下文片段</text>
+<rect x="320" y="620" width="220" height="112" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="334" y="644">memory_compact_session()</text>
+<text class="nodeText" x="334" y="666">长会话压缩回写</text>
+<text class="nodeText" x="334" y="684">缓解上下文窗口膨胀</text>
+<rect x="190" y="820" width="260" height="112" rx="16" fill="#eef7ff" stroke="#6a98d5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="204" y="844">JSONL + SQLite FTS5</text>
+<text class="nodeText" x="204" y="866">记忆原始记录与全文索引</text>
+<text class="nodeText" x="204" y="884">由 memory_tools.py 管理</text>
+<rect x="620" y="240" width="260" height="104" rx="16" fill="#ece4ff" stroke="#7b69c7" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="634" y="264">技术B：微信自动化工具</text>
+<text class="nodeText" x="634" y="286">窗口定位、联系人打开、消息预填</text>
+<text class="nodeText" x="634" y="304">强调前台确认与诊断目录</text>
+<rect x="570" y="430" width="220" height="112" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="584" y="454">_get_wechat_win()</text>
+<text class="nodeText" x="584" y="476">枚举窗口 + 进程识别</text>
+<text class="nodeText" x="584" y="494">必要时尝试唤起微信</text>
+<rect x="820" y="430" width="220" height="130" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="834" y="454">wechat_open_contact()</text>
+<text class="nodeText" x="834" y="476">激活微信窗口</text>
+<text class="nodeText" x="834" y="494">搜索联系人并进入会话</text>
+<text class="nodeText" x="834" y="512">失败时回传调试目录</text>
+<rect x="570" y="620" width="220" height="112" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="584" y="644">_open_contact_by_search()</text>
+<text class="nodeText" x="584" y="666">操作搜索框</text>
+<text class="nodeText" x="584" y="684">点击搜索结果进入聊天</text>
+<rect x="820" y="620" width="220" height="130" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="834" y="644">wechat_fill_message()</text>
+<text class="nodeText" x="834" y="666">聚焦消息框并粘贴内容</text>
+<text class="nodeText" x="834" y="684">只预填不自动发送</text>
+<rect x="690" y="820" width="220" height="112" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="704" y="844">_focus_message_box()</text>
+<text class="nodeText" x="704" y="866">退出搜索态</text>
+<text class="nodeText" x="704" y="884">定位并聚焦输入区域</text>
+<rect x="1120" y="240" width="250" height="104" rx="16" fill="#ece4ff" stroke="#7b69c7" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1134" y="264">技术C：文件工具</text>
+<text class="nodeText" x="1134" y="286">轻量实现读、写、列目录</text>
+<text class="nodeText" x="1134" y="304">风险控制由调度层统一承担</text>
+<rect x="1080" y="430" width="200" height="96" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1094" y="454">read_file()</text>
+<text class="nodeText" x="1094" y="476">UTF-8 读取文本</text>
+<text class="nodeText" x="1094" y="494">统一结构化返回</text>
+<rect x="1310" y="430" width="200" height="112" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1324" y="454">write_file()</text>
+<text class="nodeText" x="1324" y="476">自动创建目录</text>
+<text class="nodeText" x="1324" y="494">完成文本写入</text>
+<rect x="1195" y="620" width="200" height="96" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1209" y="644">list_files()</text>
+<text class="nodeText" x="1209" y="666">列出目录项</text>
+<text class="nodeText" x="1209" y="684">补充文件环境信息</text>
+<rect x="1600" y="240" width="250" height="104" rx="16" fill="#ece4ff" stroke="#7b69c7" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1614" y="264">技术D：联网搜索工具</text>
+<text class="nodeText" x="1614" y="286">抓取搜索结果并尝试读取正文</text>
+<text class="nodeText" x="1614" y="304">失败时保留浏览器接管通道</text>
+<rect x="1540" y="430" width="220" height="112" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1554" y="454">_search_results()</text>
+<text class="nodeText" x="1554" y="476">构造搜索请求</text>
+<text class="nodeText" x="1554" y="494">抓取标题/链接/摘要</text>
+<rect x="1790" y="430" width="220" height="130" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1804" y="454">web_search()</text>
+<text class="nodeText" x="1804" y="476">组织搜索结果文本</text>
+<text class="nodeText" x="1804" y="494">读取部分网页正文</text>
+<rect x="1665" y="620" width="220" height="112" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1679" y="644">_open_visible_search_page()</text>
+<text class="nodeText" x="1679" y="666">自动抓取失败后</text>
+<text class="nodeText" x="1679" y="684">打开浏览器搜索页兜底</text>
+<rect x="840" y="1020" width="250" height="104" rx="16" fill="#ece4ff" stroke="#7b69c7" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="854" y="1044">技术E：地图路线工具</text>
+<text class="nodeText" x="854" y="1066">地点解析 + 路线规划</text>
+<text class="nodeText" x="854" y="1084">把自然语言位置转为结构化参数</text>
+<rect x="720" y="1190" width="220" height="112" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="734" y="1214">_resolve_location()</text>
+<text class="nodeText" x="734" y="1236">别名/文本/经纬度解析</text>
+<text class="nodeText" x="734" y="1254">转为可用 location 参数</text>
+<rect x="980" y="1190" width="240" height="130" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="994" y="1214">amap_route_plan()</text>
+<text class="nodeText" x="994" y="1236">公交/步行/驾车分支</text>
+<text class="nodeText" x="994" y="1254">整理路线距离、时长、费用</text>
+<path d="M 1110.0,146.0 C 1110.0,188.0 1110.0,168.0 1110.0,210.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1110.0" y="170.0">统一执行入口</text>
+<path d="M 950.0,266.0 C 770.0,266.0 250.0,60.0 250.0,240.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="600.0" y="245.0">分发 memory</text>
+<path d="M 950.0,266.0 C 840.0,266.0 750.0,130.0 750.0,240.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="850.0" y="245.0">分发 wechat</text>
+<path d="M 1270.0,266.0 C 1350.0,266.0 1245.0,160.0 1245.0,240.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1257.5" y="245.0">分发 file</text>
+<path d="M 1270.0,266.0 C 1450.0,266.0 1725.0,60.0 1725.0,240.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1497.5" y="245.0">分发 web</text>
+<path d="M 1110.0,322.0 C 1110.0,517.4 965.0,824.6 965.0,1020.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1037.5" y="663.0">分发 amap</text>
+<path d="M 250.0,344.0 C 250.0,386.0 180.0,388.0 180.0,430.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="215.0" y="379.0">写入</text>
+<path d="M 250.0,344.0 C 250.0,386.0 430.0,388.0 430.0,430.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="340.0" y="379.0">检索</text>
+<path d="M 250.0,344.0 C 250.0,421.3 180.0,542.7 180.0,620.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="215.0" y="474.0">注入</text>
+<path d="M 250.0,344.0 C 250.0,421.3 430.0,542.7 430.0,620.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="340.0" y="474.0">压缩</text>
+<path d="M 180.0,542.0 C 180.0,619.8 320.0,742.2 320.0,820.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="250.0" y="673.0">双写</text>
+<path d="M 430.0,560.0 C 430.0,632.8 320.0,747.2 320.0,820.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="375.0" y="682.0">查询索引</text>
+<path d="M 290.0,676.0 C 332.0,676.0 278.0,495.0 320.0,495.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text class="edgeText" text-anchor="middle" x="305.0" y="577.5">复用相关性逻辑</text>
+<path d="M 320.0,676.0 C 200.0,676.0 180.0,662.0 180.0,542.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text class="edgeText" text-anchor="middle" x="250.0" y="601.0">压缩结果回写</text>
+<path d="M 750.0,344.0 C 750.0,386.0 680.0,388.0 680.0,430.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="715.0" y="379.0">窗口定位</text>
+<path d="M 750.0,344.0 C 750.0,386.0 930.0,388.0 930.0,430.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="840.0" y="379.0">打开联系人</text>
+<path d="M 750.0,344.0 C 750.0,421.3 930.0,542.7 930.0,620.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="840.0" y="474.0">预填消息</text>
+<path d="M 790.0,486.0 C 832.0,486.0 778.0,495.0 820.0,495.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="805.0" y="482.5">提供窗口上下文</text>
+<path d="M 820.0,495.0 C 778.0,495.0 680.0,578.0 680.0,620.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="750.0" y="549.5">通过搜索进入会话</text>
+<path d="M 820.0,685.0 C 778.0,685.0 800.0,778.0 800.0,820.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="810.0" y="744.5">输入框聚焦</text>
+<path d="M 930.0,560.0 C 930.0,602.0 930.0,578.0 930.0,620.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text class="edgeText" text-anchor="middle" x="930.0" y="582.0">会话已进入</text>
+<path d="M 1245.0,344.0 C 1245.0,386.0 1180.0,388.0 1180.0,430.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1212.5" y="379.0">读</text>
+<path d="M 1245.0,344.0 C 1245.0,386.0 1410.0,388.0 1410.0,430.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1327.5" y="379.0">写</text>
+<path d="M 1245.0,344.0 C 1245.0,421.3 1295.0,542.7 1295.0,620.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1270.0" y="474.0">列目录</text>
+<path d="M 1725.0,344.0 C 1725.0,386.0 1650.0,388.0 1650.0,430.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1687.5" y="379.0">抓取</text>
+<path d="M 1725.0,344.0 C 1725.0,386.0 1900.0,388.0 1900.0,430.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1812.5" y="379.0">组织输出</text>
+<path d="M 1760.0,486.0 C 1802.0,486.0 1748.0,495.0 1790.0,495.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1775.0" y="482.5">结果输入</text>
+<path d="M 1900.0,560.0 C 1900.0,602.0 1775.0,578.0 1775.0,620.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text class="edgeText" text-anchor="middle" x="1837.5" y="582.0">抓取失败时兜底</text>
+<path d="M 965.0,1124.0 C 965.0,1166.0 830.0,1148.0 830.0,1190.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="897.5" y="1149.0">位置解析</text>
+<path d="M 965.0,1124.0 C 965.0,1166.0 1100.0,1148.0 1100.0,1190.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1032.5" y="1149.0">路线规划</text>
+<path d="M 940.0,1246.0 C 982.0,1246.0 938.0,1255.0 980.0,1255.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="960.0" y="1242.5">提供 origin/destination</text>
+<text class="note" text-anchor="middle" x="1110" y="1350">工具层保持单工具边界清晰，复杂任务通过调度层串联，多工具结果再统一回流给上层。</text>
+</svg>

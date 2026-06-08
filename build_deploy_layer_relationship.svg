@@ -1,0 +1,148 @@
+<svg width="1800" height="1020" viewBox="0 0 1800 1020" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .bg { fill: #f7f9fc; }
+      .title { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 36px; font-weight: 700; fill: #12324a; }
+      .sub { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 18px; fill: #667085; }
+      .box { stroke: #cfd9e6; stroke-width: 2; rx: 18; ry: 18; }
+      .head { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 22px; font-weight: 700; fill: #12324a; }
+      .txt { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 16px; fill: #334155; }
+      .small { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 14px; fill: #667085; }
+      .shadow { fill: #cfd8e3; opacity: 0.45; }
+      .line { stroke: #334155; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+      .dline { stroke: #64748b; stroke-width: 3; stroke-dasharray: 8 7; fill: none; marker-end: url(#arrow2); }
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#334155"/>
+    </marker>
+    <marker id="arrow2" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1800" height="1020"/>
+
+  <rect class="shadow" x="56" y="34" width="1688" height="102" rx="22"/>
+  <rect x="48" y="26" width="1688" height="102" rx="22" fill="#ffffff" stroke="#d6deea" stroke-width="2"/>
+  <text class="title" x="86" y="74">构建与部署层关系图</text>
+  <text class="sub" x="86" y="108">展示打包、首启配置、平台启动脚本和分发目录之间的关系</text>
+
+  <rect class="shadow" x="86" y="190" width="260" height="154" rx="18"/>
+  <rect class="box" x="78" y="182" width="260" height="154" fill="#eef2ff"/>
+  <text class="head" x="104" y="218">构建依赖</text>
+  <text class="txt" x="104" y="250">requirements_build.txt</text>
+  <text class="txt" x="104" y="278">PyInstaller / 构建环境</text>
+  <text class="small" x="104" y="306">仅保留打包阶段所需依赖</text>
+
+  <rect class="shadow" x="392" y="190" width="300" height="154" rx="18"/>
+  <rect class="box" x="384" y="182" width="300" height="154" fill="#e8f7f5"/>
+  <text class="head" x="410" y="218">打包规则</text>
+  <text class="txt" x="410" y="250">mcp_demo.spec</text>
+  <text class="txt" x="410" y="278">Analysis / EXE / COLLECT</text>
+  <text class="small" x="410" y="306">定义入口、资源和隐藏依赖</text>
+
+  <rect class="shadow" x="738" y="190" width="280" height="154" rx="18"/>
+  <rect class="box" x="730" y="182" width="280" height="154" fill="#fff1e7"/>
+  <text class="head" x="756" y="218">构建脚本</text>
+  <text class="txt" x="756" y="250">build.py</text>
+  <text class="txt" x="756" y="278">调用 PyInstaller / 补齐资源</text>
+  <text class="small" x="756" y="306">复制 .env / DLL / 角色图片</text>
+
+  <rect class="shadow" x="1066" y="190" width="280" height="154" rx="18"/>
+  <rect class="box" x="1058" y="182" width="280" height="154" fill="#f4ecff"/>
+  <text class="head" x="1084" y="218">首启配置</text>
+  <text class="txt" x="1084" y="250">setup_wizard.py</text>
+  <text class="txt" x="1084" y="278">API Key / Base URL / Model</text>
+  <text class="small" x="1084" y="306">首启时检查并写回 .env</text>
+
+  <rect class="shadow" x="1394" y="190" width="286" height="154" rx="18"/>
+  <rect class="box" x="1386" y="182" width="286" height="154" fill="#f1f8e9"/>
+  <text class="head" x="1412" y="218">启动脚本</text>
+  <text class="txt" x="1412" y="250">start.bat / start.sh / launch.bat</text>
+  <text class="txt" x="1412" y="278">选择 Python / 启动入口</text>
+  <text class="small" x="1412" y="306">开发与发布环境统一入口</text>
+
+  <rect class="shadow" x="176" y="454" width="260" height="154" rx="18"/>
+  <rect class="box" x="168" y="446" width="260" height="154" fill="#e9f2ff"/>
+  <text class="head" x="194" y="482">源码入口</text>
+  <text class="txt" x="194" y="514">desktop_app.py / app.py</text>
+  <text class="txt" x="194" y="542">桌面宿主与本地服务</text>
+  <text class="small" x="194" y="570">构建后仍沿用同一源码结构</text>
+
+  <rect class="shadow" x="498" y="454" width="260" height="154" rx="18"/>
+  <rect class="box" x="490" y="446" width="260" height="154" fill="#fff0f2"/>
+  <text class="head" x="516" y="482">运行时目录</text>
+  <text class="txt" x="516" y="514">dist/ / .runtime/ / .build_assets/</text>
+  <text class="txt" x="516" y="542">缓存、打包产物、资源</text>
+  <text class="small" x="516" y="570">由构建和运行共同维护</text>
+
+  <rect class="shadow" x="820" y="454" width="260" height="154" rx="18"/>
+  <rect class="box" x="812" y="446" width="260" height="154" fill="#f8fafc"/>
+  <text class="head" x="838" y="482">分发目录</text>
+  <text class="txt" x="838" y="514">dist/StarLight_Assistant*</text>
+  <text class="txt" x="838" y="542">可直接交付的成品</text>
+  <text class="small" x="838" y="570">包含 exe、资源和运行依赖</text>
+
+  <rect class="shadow" x="1142" y="454" width="260" height="154" rx="18"/>
+  <rect class="box" x="1134" y="446" width="260" height="154" fill="#e8f7f5"/>
+  <text class="head" x="1160" y="482">环境配置</text>
+  <text class="txt" x="1160" y="514">.env / .env.example</text>
+  <text class="txt" x="1160" y="542">API Key / 模型 / 地址</text>
+  <text class="small" x="1160" y="570">首启和运行共享配置源</text>
+
+  <rect class="shadow" x="1464" y="454" width="232" height="154" rx="18"/>
+  <rect class="box" x="1456" y="446" width="232" height="154" fill="#fff1e7"/>
+  <text class="head" x="1482" y="482">资源文件</text>
+  <text class="txt" x="1482" y="514">static/ prompts/</text>
+  <text class="txt" x="1482" y="542">character_*.png</text>
+  <text class="small" x="1482" y="570">被打包进最终成品</text>
+
+  <rect class="shadow" x="388" y="728" width="320" height="126" rx="16"/>
+  <rect class="box" x="380" y="720" width="320" height="126" fill="#e8f7f5"/>
+  <text class="head" x="406" y="756">打包流程</text>
+  <text class="txt" x="406" y="788">build.py -> PyInstaller -> spec</text>
+  <text class="small" x="406" y="816">生成 dist/ 成品目录</text>
+
+  <rect class="shadow" x="824" y="728" width="320" height="126" rx="16"/>
+  <rect class="box" x="816" y="720" width="320" height="126" fill="#f4ecff"/>
+  <text class="head" x="842" y="756">部署流程</text>
+  <text class="txt" x="842" y="788">启动脚本 -> 首启向导 -> 运行程序</text>
+  <text class="small" x="842" y="816">确保 .env 与运行环境可用</text>
+
+  <line class="line" x1="346" y1="267" x2="384" y2="267"/>
+  <text class="small" x="350" y="248">提供依赖</text>
+
+  <line class="line" x1="684" y1="267" x2="730" y2="267"/>
+  <text class="small" x="690" y="248">定义规则</text>
+
+  <line class="line" x1="1010" y1="267" x2="1058" y2="267"/>
+  <text class="small" x="1016" y="248">执行构建</text>
+
+  <line class="line" x1="1346" y1="267" x2="1386" y2="267"/>
+  <text class="small" x="1350" y="248">启动/配置</text>
+
+  <line class="line" x1="272" y1="446" x2="272" y2="344"/>
+  <text class="small" x="292" y="400">运行源码</text>
+
+  <line class="line" x1="620" y1="446" x2="620" y2="344"/>
+  <text class="small" x="640" y="400">生成产物</text>
+
+  <line class="line" x1="944" y1="446" x2="944" y2="344"/>
+  <text class="small" x="964" y="400">分发成品</text>
+
+  <line class="line" x1="1274" y1="446" x2="1274" y2="344"/>
+  <text class="small" x="1294" y="400">环境配置</text>
+
+  <line class="line" x1="1560" y1="446" x2="1560" y2="344"/>
+  <text class="small" x="1502" y="400">打包资源</text>
+
+  <line class="dline" x1="548" y1="720" x2="548" y2="608"/>
+  <text class="small" x="568" y="664">构建产物</text>
+
+  <line class="dline" x1="984" y1="720" x2="984" y2="608"/>
+  <text class="small" x="1004" y="664">部署启动</text>
+
+  <rect x="48" y="888" width="1688" height="56" rx="14" fill="#ffffff" stroke="#d6deea"/>
+  <text class="head" x="78" y="924">关系总结：</text>
+  <text class="txt" x="228" y="924">requirements_build 约束构建环境，spec 定义打包规则，build.py 执行构建，setup_wizard 负责首启配置，启动脚本负责入口选择，dist/ 是最终交付产物。</text>
+</svg>

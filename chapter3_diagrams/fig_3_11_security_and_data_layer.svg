@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2140" height="1320" viewBox="0 0 2140 1320">
+<defs>
+<style>
+.title{font:700 28px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#2b2348;}
+.cap{font:600 17px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#4d4472;}
+.nodeTitle{font:700 16px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#2f2752;}
+.nodeText{font:13px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#413b63;}
+.edgeText{font:12px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#5a527f;}
+.note{font:14px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#433d67;}
+</style>
+<filter id="shadow" x="-20%" y="-20%" width="160%" height="160%">
+<feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#b5a7eb" flood-opacity="0.20"/>
+</filter>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+<path d="M0,0 L10,5 L0,10 z" fill="#4f5875"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="2140" height="1320" fill="#ffffff"/>
+<text class="title" x="40" y="50">图3-11 安全与数据层技术构成与关系图</text>
+<text class="cap" x="40" y="82">分为“安全过滤链”和“长期记忆数据链”两条主线，强调统一入口、存储结构与横向支撑关系</text>
+<rect x="950" y="60" width="280" height="86" rx="16" fill="#e2d6ff" stroke="#6f5cc1" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="964" y="84">安全与数据层</text>
+<text class="nodeText" x="964" y="106">安全控制 + 数据持久化</text>
+<text class="nodeText" x="964" y="124">为系统持续运行提供底座</text>
+<rect x="260" y="220" width="260" height="104" rx="16" fill="#ece4ff" stroke="#7b69c7" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="274" y="244">技术A：统一安全过滤</text>
+<text class="nodeText" x="274" y="266">集中组织总开关、限流、内容过滤与审计</text>
+<text class="nodeText" x="274" y="284">作为接口层与执行链路的安全边界</text>
+<rect x="210" y="400" width="260" height="112" rx="16" fill="#fff5f0" stroke="#db9071" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="224" y="424">security_check()</text>
+<text class="nodeText" x="224" y="446">统一入口</text>
+<text class="nodeText" x="224" y="464">顺序调用限流与内容过滤</text>
+<text class="nodeText" x="224" y="482">写入审计结果</text>
+<rect x="70" y="610" width="230" height="112" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="84" y="634">_check_rate_limit()</text>
+<text class="nodeText" x="84" y="656">时间窗口请求桶</text>
+<text class="nodeText" x="84" y="674">超阈值直接拦截</text>
+<rect x="340" y="610" width="230" height="112" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="354" y="634">_check_content()</text>
+<text class="nodeText" x="354" y="656">长度限制</text>
+<text class="nodeText" x="354" y="674">自定义规则判定</text>
+<rect x="610" y="610" width="230" height="130" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="624" y="634">_fuzzy_match()</text>
+<text class="nodeText" x="624" y="656">原词命中</text>
+<text class="nodeText" x="624" y="674">标准化变体匹配</text>
+<text class="nodeText" x="624" y="692">拼音与替代写法识别</text>
+<rect x="610" y="810" width="230" height="112" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="624" y="834">_write_audit()</text>
+<text class="nodeText" x="624" y="856">写入 security_audit.log</text>
+<text class="nodeText" x="624" y="874">保留放行/拦截记录</text>
+<rect x="60" y="960" width="250" height="96" rx="16" fill="#eef7ff" stroke="#6a98d5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="74" y="984">服务接口层</text>
+<text class="nodeText" x="74" y="1006">/chat_stream 等入口接入安全检查</text>
+<rect x="360" y="960" width="250" height="96" rx="16" fill="#eef7ff" stroke="#6a98d5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="374" y="984">模型调度层</text>
+<text class="nodeText" x="374" y="1006">高风险确认与执行控制依赖安全边界</text>
+<rect x="1230" y="220" width="280" height="104" rx="16" fill="#ece4ff" stroke="#7b69c7" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1244" y="244">技术B：长期记忆双存储</text>
+<text class="nodeText" x="1244" y="266">JSONL 保留原始记录</text>
+<text class="nodeText" x="1244" y="284">SQLite FTS5 提供全文检索</text>
+<rect x="1190" y="400" width="240" height="112" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1204" y="424">memory_save()</text>
+<text class="nodeText" x="1204" y="446">长期记忆写入入口</text>
+<text class="nodeText" x="1204" y="464">构造结构化 record</text>
+<rect x="1460" y="400" width="220" height="112" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1474" y="424">_chunk_text()</text>
+<text class="nodeText" x="1474" y="446">长文本分块</text>
+<text class="nodeText" x="1474" y="464">提升检索粒度</text>
+<rect x="1720" y="390" width="240" height="130" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1734" y="414">_get_db() / _init_db()</text>
+<text class="nodeText" x="1734" y="436">连接管理</text>
+<text class="nodeText" x="1734" y="454">初始化 memories 主表</text>
+<text class="nodeText" x="1734" y="472">初始化 memory_fts 虚表</text>
+<rect x="1120" y="650" width="230" height="112" rx="16" fill="#eef7ff" stroke="#6a98d5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1134" y="674">_save_record_to_jsonl()</text>
+<text class="nodeText" x="1134" y="696">顺序写入 JSONL</text>
+<text class="nodeText" x="1134" y="714">保留 title/tags/time 等元数据</text>
+<rect x="1410" y="650" width="220" height="112" rx="16" fill="#eef7ff" stroke="#6a98d5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1424" y="674">SQLite memories</text>
+<text class="nodeText" x="1424" y="696">结构化主表</text>
+<text class="nodeText" x="1424" y="714">长期记忆正文与元数据</text>
+<rect x="1680" y="650" width="220" height="112" rx="16" fill="#eef7ff" stroke="#6a98d5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1694" y="674">SQLite FTS5</text>
+<text class="nodeText" x="1694" y="696">全文检索索引</text>
+<text class="nodeText" x="1694" y="714">支撑高效搜索</text>
+<rect x="1410" y="860" width="240" height="130" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1424" y="884">memory_search()</text>
+<text class="nodeText" x="1424" y="906">FTS 分数 + TF-IDF</text>
+<text class="nodeText" x="1424" y="924">时间衰减 + 重要度加权</text>
+<text class="nodeText" x="1424" y="942">返回相关记忆摘要</text>
+<rect x="1690" y="860" width="240" height="112" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1704" y="884">memory_inject_context()</text>
+<text class="nodeText" x="1704" y="906">会话前自动注入相关记忆</text>
+<text class="nodeText" x="1704" y="924">供模型生成阶段参考</text>
+<rect x="1180" y="1030" width="250" height="96" rx="16" fill="#eef7ff" stroke="#6a98d5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1194" y="1054">工具执行层</text>
+<text class="nodeText" x="1194" y="1076">长期记忆工具直接操作数据层</text>
+<path d="M 950.0,103.0 C 908.0,103.0 390.0,178.0 390.0,220.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="670.0" y="153.5">安全主线</text>
+<path d="M 1230.0,103.0 C 1272.0,103.0 1370.0,178.0 1370.0,220.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1300.0" y="153.5">数据主线</text>
+<path d="M 390.0,324.0 C 390.0,366.0 340.0,358.0 340.0,400.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="365.0" y="354.0">统一入口</text>
+<path d="M 340.0,512.0 C 340.0,554.0 185.0,568.0 185.0,610.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="262.5" y="553.0">先限流</text>
+<path d="M 340.0,512.0 C 340.0,554.0 455.0,568.0 455.0,610.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="397.5" y="553.0">再内容过滤</text>
+<path d="M 570.0,666.0 C 612.0,666.0 568.0,675.0 610.0,675.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="590.0" y="662.5">敏感匹配</text>
+<path d="M 470.0,456.0 C 569.1,456.0 725.0,710.9 725.0,810.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text class="edgeText" text-anchor="middle" x="597.5" y="625.0">写审计</text>
+<path d="M 725.0,740.0 C 725.0,782.0 725.0,768.0 725.0,810.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="725.0" y="767.0">拦截/放行记录</text>
+<path d="M 185.0,960.0 C 185.0,818.9 68.9,456.0 210.0,456.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="197.5" y="700.0">接口请求接入</text>
+<path d="M 485.0,960.0 C 485.0,840.0 340.0,632.0 340.0,512.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text class="edgeText" text-anchor="middle" x="412.5" y="728.0">执行链安全约束</text>
+<path d="M 1370.0,324.0 C 1370.0,366.0 1310.0,358.0 1310.0,400.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1340.0" y="354.0">写入入口</text>
+<path d="M 1370.0,324.0 C 1370.0,366.0 1570.0,358.0 1570.0,400.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1470.0" y="354.0">分块</text>
+<path d="M 1370.0,324.0 C 1370.0,366.0 1840.0,348.0 1840.0,390.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1605.0" y="349.0">建库与连接</text>
+<path d="M 1310.0,512.0 C 1310.0,554.0 1235.0,608.0 1235.0,650.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1272.5" y="573.0">原始记录持久化</text>
+<path d="M 1310.0,512.0 C 1310.0,554.0 1520.0,608.0 1520.0,650.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1415.0" y="573.0">写 memories</text>
+<path d="M 1570.0,512.0 C 1570.0,554.0 1520.0,608.0 1520.0,650.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1545.0" y="573.0">分块后入库</text>
+<path d="M 1840.0,520.0 C 1840.0,562.0 1520.0,608.0 1520.0,650.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1680.0" y="577.0">表结构支撑</text>
+<path d="M 1840.0,520.0 C 1840.0,562.0 1790.0,608.0 1790.0,650.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1815.0" y="577.0">索引结构支撑</text>
+<path d="M 1630.0,706.0 C 1672.0,706.0 1638.0,706.0 1680.0,706.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text class="edgeText" text-anchor="middle" x="1655.0" y="698.0">内容索引化</text>
+<path d="M 1790.0,762.0 C 1790.0,804.0 1530.0,818.0 1530.0,860.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1660.0" y="803.0">全文检索</text>
+<path d="M 1350.0,706.0 C 1392.0,706.0 1368.0,925.0 1410.0,925.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1380.0" y="807.5">回读原始记录</text>
+<path d="M 1650.0,925.0 C 1692.0,925.0 1648.0,916.0 1690.0,916.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text class="edgeText" text-anchor="middle" x="1670.0" y="912.5">复用检索结果</text>
+<path d="M 1305.0,1030.0 C 1305.0,869.3 1029.3,456.0 1190.0,456.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1247.5" y="735.0">工具写入</text>
+<path d="M 1305.0,1030.0 C 1305.0,988.0 1530.0,1032.0 1530.0,990.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1417.5" y="1002.0">工具检索</text>
+<path d="M 470.0,456.0 C 710.0,456.0 950.0,456.0 1190.0,456.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text class="edgeText" text-anchor="middle" x="830.0" y="448.0">对写入动作形成前置约束</text>
+<text class="note" text-anchor="middle" x="1070" y="1260">安全链负责放行与拦截判定，数据链负责长期记忆的原始记录保存、索引构建与检索支撑。</text>
+</svg>

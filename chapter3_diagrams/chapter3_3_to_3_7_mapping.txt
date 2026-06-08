@@ -1,0 +1,19 @@
+﻿3.3 服务接口层
+图：chapter3_diagrams/fig_3_8_service_interface_layer.png
+表：chapter3_diagrams/table_3_10_service_interface_layer.png
+
+3.4 模型调度层
+图：chapter3_diagrams/fig_3_9_model_orchestration_layer.png
+表：chapter3_diagrams/table_3_11_model_orchestration_layer.png
+
+3.5 工具执行层
+图：chapter3_diagrams/fig_3_10_tools_execution_layer.png
+表：chapter3_diagrams/table_3_12_tools_execution_layer.png
+
+3.6 安全与数据层
+图：chapter3_diagrams/fig_3_11_security_and_data_layer.png
+表：chapter3_diagrams/table_3_13_security_and_data_layer.png
+
+3.7 本章小结
+图：chapter3_diagrams/fig_3_12_chapter3_overview.png
+表：chapter3_diagrams/table_3_14_chapter3_overview.png

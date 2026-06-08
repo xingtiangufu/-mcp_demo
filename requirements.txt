@@ -1,0 +1,38 @@
+# ═══════════════════════════════════════════════════════════════
+#  星光咖啡馆 AI 助手 — 依赖清单
+#  安装: pip install -r requirements.txt
+# ═══════════════════════════════════════════════════════════════
+
+# ── 核心（必装）──
+flask>=2.3
+openai>=1.0
+python-dotenv>=1.0
+tiktoken>=0.7.0
+
+# ── 文件 & 系统 ──
+mss>=9.0.1
+pyautogui>=0.9
+pygetwindow>=0.0.9
+pyperclip>=1.8
+pillow>=10.0
+pytesseract>=0.3
+numpy>=1.24.0
+sounddevice>=0.4.6
+keyboard>=0.13.5
+pywinauto>=0.6.8
+pywin32>=306
+
+# ── 语音识别 & TTS（可选，不装也能用文字）──
+SpeechRecognition>=3.10
+pyaudio>=0.2
+openai-whisper>=20231117
+edge-tts>=6.1.0
+python-osc>=1.8
+
+# ── 桌面 UI ──
+PyQt6>=6.7
+PyQt6-WebEngine>=6.7
+
+# 打包（可选）
+PyInstaller>=6.0
+

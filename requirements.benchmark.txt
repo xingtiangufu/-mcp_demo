@@ -1,0 +1,4 @@
+requests>=2.31.0
+tiktoken>=0.7.0
+flask>=2.3
+openai>=1.0

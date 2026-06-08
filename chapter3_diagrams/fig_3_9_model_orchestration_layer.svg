@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1320" viewBox="0 0 2200 1320">
+<defs>
+<style>
+.title{font:700 28px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#2b2348;}
+.cap{font:600 17px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#4d4472;}
+.nodeTitle{font:700 16px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#2f2752;}
+.nodeText{font:13px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#413b63;}
+.edgeText{font:12px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#5a527f;}
+.note{font:14px 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;fill:#433d67;}
+</style>
+<filter id="shadow" x="-20%" y="-20%" width="160%" height="160%">
+<feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#b5a7eb" flood-opacity="0.20"/>
+</filter>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+<path d="M0,0 L10,5 L0,10 z" fill="#4f5875"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="2200" height="1320" fill="#ffffff"/>
+<text class="title" x="40" y="50">图3-9 模型调度层技术构成与关系图</text>
+<text class="cap" x="40" y="82">突出“意图分流 - 任务分段 - 工具规划 - 状态维护 - 风险确认 - 断点恢复”的调度主链</text>
+<rect x="980" y="60" width="260" height="86" rx="16" fill="#e2d6ff" stroke="#6f5cc1" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="994" y="84">模型调度层</text>
+<text class="nodeText" x="994" y="106">自然语言转执行链路</text>
+<text class="nodeText" x="994" y="124">在回复/单工具/多步任务间切换</text>
+<rect x="80" y="140" width="240" height="96" rx="16" fill="#eef7ff" stroke="#6a98d5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="94" y="164">用户输入</text>
+<text class="nodeText" x="94" y="186">文本 / 图像</text>
+<text class="nodeText" x="94" y="204">自然语言任务表达</text>
+<rect x="360" y="140" width="250" height="112" rx="16" fill="#eef7ff" stroke="#6a98d5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="374" y="164">chat_stream()</text>
+<text class="nodeText" x="374" y="186">client_mcp.py</text>
+<text class="nodeText" x="374" y="204">调度主入口</text>
+<text class="nodeText" x="374" y="222">组织对话、工具与链路执行</text>
+<rect x="240" y="340" width="260" height="104" rx="16" fill="#ece4ff" stroke="#7b69c7" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="254" y="364">技术A：意图分流</text>
+<text class="nodeText" x="254" y="386">优先用本地规则命中高频明确意图</text>
+<text class="nodeText" x="254" y="404">降低模型误判与自由生成成本</text>
+<rect x="170" y="520" width="290" height="130" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="184" y="544">_local_intent_resolution()</text>
+<text class="nodeText" x="184" y="566">memory_search / memory_save</text>
+<text class="nodeText" x="184" y="584">web_search / write_file</text>
+<text class="nodeText" x="184" y="602">amap_route_plan 等规则分流</text>
+<rect x="80" y="760" width="240" height="110" rx="16" fill="#fff5f0" stroke="#db9071" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="94" y="784">直接回复 / 单工具</text>
+<text class="nodeText" x="94" y="806">命中明确意图后快速收敛</text>
+<text class="nodeText" x="94" y="824">减少不必要规划</text>
+<rect x="620" y="340" width="250" height="104" rx="16" fill="#ece4ff" stroke="#7b69c7" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="634" y="364">技术B：复合指令分段</text>
+<text class="nodeText" x="634" y="386">把“再/然后/最后”拆成子片段</text>
+<text class="nodeText" x="634" y="404">为多步规划建立顺序结构</text>
+<rect x="580" y="520" width="300" height="112" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="594" y="544">_final_split_chain_segments()</text>
+<text class="nodeText" x="594" y="566">基于连接词切分 segment</text>
+<text class="nodeText" x="594" y="584">清洗标点与空片段</text>
+<rect x="1010" y="340" width="250" height="104" rx="16" fill="#ece4ff" stroke="#7b69c7" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1024" y="364">技术C：多步任务规划</text>
+<text class="nodeText" x="1024" y="386">将自然语言目标转为步骤数组</text>
+<text class="nodeText" x="1024" y="404">显式记录 source_step / route_kind</text>
+<rect x="960" y="520" width="320" height="130" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="974" y="544">_final_plan_tool_chain()</text>
+<text class="nodeText" x="974" y="566">组合 memory / file / wechat 等步骤</text>
+<text class="nodeText" x="974" y="584">输出 tool_chain 列表</text>
+<text class="nodeText" x="974" y="602">固化为默认规划器实现</text>
+<rect x="1370" y="500" width="280" height="112" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1384" y="524">_resolve_tool_chain_args()</text>
+<text class="nodeText" x="1384" y="546">解析 {last_result} 等模板参数</text>
+<text class="nodeText" x="1384" y="564">把前一步输出映射为下一步入参</text>
+<rect x="1370" y="650" width="280" height="94" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1384" y="674">_render_template_value()</text>
+<text class="nodeText" x="1384" y="696">模板值替换</text>
+<text class="nodeText" x="1384" y="714">支持链路中结果复用</text>
+<rect x="1710" y="340" width="250" height="104" rx="16" fill="#ece4ff" stroke="#7b69c7" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1724" y="364">技术D：链路执行</text>
+<text class="nodeText" x="1724" y="386">逐步调用工具</text>
+<text class="nodeText" x="1724" y="404">保存步骤结果与中间状态</text>
+<text class="nodeText" x="1724" y="422">持续向前端推送进度</text>
+<rect x="1700" y="520" width="250" height="112" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1714" y="544">_run_tool_step()</text>
+<text class="nodeText" x="1714" y="566">根据工具名调度执行模块</text>
+<text class="nodeText" x="1714" y="584">返回 raw_text / structured_data</text>
+<rect x="1700" y="680" width="270" height="112" rx="16" fill="#f7f3ff" stroke="#8676c5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1714" y="704">_update_tool_chain_state()</text>
+<text class="nodeText" x="1714" y="726">写入 chain_state.memory</text>
+<text class="nodeText" x="1714" y="744">维护 step_outputs / last_result</text>
+<rect x="1610" y="860" width="360" height="128" rx="16" fill="#eef7ff" stroke="#6a98d5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1624" y="884">chain_state + step_outputs</text>
+<text class="nodeText" x="1624" y="906">状态容器</text>
+<text class="nodeText" x="1624" y="924">保存步骤结果、记忆上下文、文档内容</text>
+<text class="nodeText" x="1624" y="942">供后续步骤安全消费</text>
+<rect x="780" y="820" width="250" height="104" rx="16" fill="#ece4ff" stroke="#7b69c7" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="794" y="844">技术E：高风险确认</text>
+<text class="nodeText" x="794" y="866">把外部副作用操作从自动执行链中隔离</text>
+<text class="nodeText" x="794" y="884">先预览、再确认、后执行</text>
+<rect x="730" y="990" width="310" height="130" rx="16" fill="#fff5f0" stroke="#db9071" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="744" y="1014">_maybe_prepare_high_risk_action()</text>
+<text class="nodeText" x="744" y="1036">拦截 write_file / wechat_fill_message / run_command</text>
+<text class="nodeText" x="744" y="1054">生成预览文本与 pending token</text>
+<rect x="1080" y="980" width="340" height="130" rx="16" fill="#fff5f0" stroke="#db9071" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1094" y="1004">_continue_resumable_chain()</text>
+<text class="nodeText" x="1094" y="1026">确认后从中断位置继续</text>
+<text class="nodeText" x="1094" y="1044">不重新规划整条任务链</text>
+<rect x="1960" y="150" width="180" height="96" rx="16" fill="#eef7ff" stroke="#6a98d5" stroke-width="1.6" filter="url(#shadow)"/>
+<text class="nodeTitle" x="1974" y="174">最终回复</text>
+<text class="nodeText" x="1974" y="196">done 事件</text>
+<text class="nodeText" x="1974" y="214">工具结果汇总</text>
+<path d="M 320.0,188.0 C 362.0,188.0 318.0,196.0 360.0,196.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="340.0" y="184.0">进入调度</text>
+<path d="M 610.0,196.0 C 713.6,196.0 876.4,103.0 980.0,103.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path d="M 980.0,103.0 C 913.6,103.0 370.0,273.6 370.0,340.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="675.0" y="213.5">规则优先</text>
+<path d="M 1110.0,146.0 C 1110.0,200.3 745.0,285.7 745.0,340.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="927.5" y="235.0">多步前置</text>
+<path d="M 1110.0,146.0 C 1110.0,200.3 1135.0,285.7 1135.0,340.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1122.5" y="235.0">任务规划</text>
+<path d="M 1240.0,103.0 C 1306.4,103.0 1835.0,273.6 1835.0,340.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1537.5" y="213.5">执行推进</text>
+<path d="M 370.0,444.0 C 370.0,486.0 315.0,478.0 315.0,520.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="342.5" y="474.0">规则实现</text>
+<path d="M 315.0,650.0 C 315.0,692.0 200.0,718.0 200.0,760.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="257.5" y="697.0">命中后直接收敛</text>
+<path d="M 745.0,444.0 C 745.0,486.0 730.0,478.0 730.0,520.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="737.5" y="474.0">分段实现</text>
+<path d="M 880.0,576.0 C 922.0,576.0 918.0,585.0 960.0,585.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="920.0" y="572.5">segments 输入</text>
+<path d="M 1135.0,444.0 C 1135.0,486.0 1120.0,478.0 1120.0,520.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1127.5" y="474.0">规划实现</text>
+<path d="M 1280.0,585.0 C 1322.0,585.0 1328.0,556.0 1370.0,556.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1325.0" y="562.5">逐步解参</text>
+<path d="M 1510.0,612.0 C 1510.0,654.0 1510.0,608.0 1510.0,650.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1510.0" y="623.0">模板替换</text>
+<path d="M 1650.0,556.0 C 1692.0,556.0 1658.0,576.0 1700.0,576.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1675.0" y="558.0">形成最终调用参数</text>
+<path d="M 1835.0,444.0 C 1835.0,486.0 1825.0,478.0 1825.0,520.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1830.0" y="474.0">执行</text>
+<path d="M 1825.0,632.0 C 1825.0,674.0 1835.0,638.0 1835.0,680.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1830.0" y="648.0">回写结果</text>
+<path d="M 1835.0,792.0 C 1835.0,834.0 1790.0,818.0 1790.0,860.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1812.5" y="818.0">保存上下文</text>
+<path d="M 1610.0,924.0 C 1430.0,924.0 1510.0,792.0 1510.0,612.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text class="edgeText" text-anchor="middle" x="1560.0" y="760.0">为后续步骤供值</text>
+<path d="M 1710.0,392.0 C 1630.0,392.0 1110.0,872.0 1030.0,872.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text class="edgeText" text-anchor="middle" x="1370.0" y="624.0">高风险动作预检</text>
+<path d="M 905.0,924.0 C 905.0,966.0 885.0,948.0 885.0,990.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="895.0" y="949.0">预览生成</text>
+<path d="M 1040.0,1055.0 C 1082.0,1055.0 1038.0,1045.0 1080.0,1045.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1060.0" y="1042.0">确认后恢复</text>
+<path d="M 1420.0,1045.0 C 1570.0,1045.0 1825.0,782.0 1825.0,632.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1622.5" y="830.5">从中断步骤继续</text>
+<path d="M 1825.0,520.0 C 1825.0,340.0 2050.0,426.0 2050.0,246.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<text class="edgeText" text-anchor="middle" x="1937.5" y="375.0">普通结果输出</text>
+<path d="M 1420.0,1045.0 C 1620.0,1045.0 2050.0,446.0 2050.0,246.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text class="edgeText" text-anchor="middle" x="1735.0" y="637.5">恢复后汇总</text>
+<path d="M 200.0,760.0 C 200.0,500.0 1700.0,198.0 1960.0,198.0" stroke="#4f5875" stroke-width="1.8" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text class="edgeText" text-anchor="middle" x="1080.0" y="471.0">快速返回</text>
+<text class="note" text-anchor="middle" x="1110" y="1255">调度层的核心不是单次函数调用，而是把用户自然语言稳定转成可控、可恢复、可解释的执行链。</text>
+</svg>

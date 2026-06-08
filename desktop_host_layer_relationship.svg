@@ -1,0 +1,153 @@
+<svg width="1800" height="1020" viewBox="0 0 1800 1020" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .bg { fill: #f7f9fc; }
+      .title { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 36px; font-weight: 700; fill: #12324a; }
+      .sub { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 18px; fill: #667085; }
+      .box { stroke: #cfd9e6; stroke-width: 2; rx: 18; ry: 18; }
+      .head { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 22px; font-weight: 700; fill: #12324a; }
+      .txt { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 16px; fill: #334155; }
+      .small { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 14px; fill: #667085; }
+      .shadow { fill: #cfd8e3; opacity: 0.45; }
+      .line { stroke: #334155; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+      .dline { stroke: #64748b; stroke-width: 3; stroke-dasharray: 8 7; fill: none; marker-end: url(#arrow2); }
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#334155"/>
+    </marker>
+    <marker id="arrow2" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1800" height="1020"/>
+
+  <rect class="shadow" x="56" y="34" width="1688" height="102" rx="22"/>
+  <rect x="48" y="26" width="1688" height="102" rx="22" fill="#ffffff" stroke="#d6deea" stroke-width="2"/>
+  <text class="title" x="86" y="74">桌面宿主层关系图</text>
+  <text class="sub" x="86" y="108">展示 PyQt6 宿主、Qt Web 容器、桥接通道、语音模块、角色模块与本地服务之间的关系</text>
+
+  <rect class="shadow" x="82" y="184" width="300" height="166" rx="18"/>
+  <rect class="box" x="74" y="176" width="300" height="166" fill="#eef2ff"/>
+  <text class="head" x="100" y="212">宿主主程序</text>
+  <text class="txt" x="100" y="244">desktop_app.py</text>
+  <text class="txt" x="100" y="272">QApplication / QWidget / QTimer</text>
+  <text class="txt" x="100" y="300">应用生命周期与主窗口管理</text>
+
+  <rect class="shadow" x="430" y="184" width="320" height="166" rx="18"/>
+  <rect class="box" x="422" y="176" width="320" height="166" fill="#e8f7f5"/>
+  <text class="head" x="448" y="212">Qt Web 容器</text>
+  <text class="txt" x="448" y="244">QWebEngineView</text>
+  <text class="txt" x="448" y="272">QWebEngineProfile / QWebEngineScript</text>
+  <text class="txt" x="448" y="300">加载并运行本地 Web 页面</text>
+
+  <rect class="shadow" x="798" y="184" width="320" height="166" rx="18"/>
+  <rect class="box" x="790" y="176" width="320" height="166" fill="#fff1e7"/>
+  <text class="head" x="816" y="212">桥接层</text>
+  <text class="txt" x="816" y="244">QWebChannel</text>
+  <text class="txt" x="816" y="272">pyqtSignal / pyqtSlot</text>
+  <text class="txt" x="816" y="300">页面与宿主双向通信</text>
+
+  <rect class="shadow" x="1166" y="184" width="280" height="166" rx="18"/>
+  <rect class="box" x="1158" y="176" width="280" height="166" fill="#f4ecff"/>
+  <text class="head" x="1184" y="212">兼容层</text>
+  <text class="txt" x="1184" y="244">qt_compat.py</text>
+  <text class="txt" x="1184" y="272">PyQt6 / PyQt5 统一封装</text>
+  <text class="txt" x="1184" y="300">屏蔽版本差异</text>
+
+  <rect class="shadow" x="1494" y="184" width="228" height="166" rx="18"/>
+  <rect class="box" x="1486" y="176" width="228" height="166" fill="#f1f8e9"/>
+  <text class="head" x="1512" y="212">系统集成</text>
+  <text class="txt" x="1512" y="244">QSystemTrayIcon</text>
+  <text class="txt" x="1512" y="272">HotkeyManager</text>
+  <text class="txt" x="1512" y="300">托盘与全局热键</text>
+
+  <rect class="shadow" x="180" y="448" width="300" height="156" rx="18"/>
+  <rect class="box" x="172" y="440" width="300" height="156" fill="#e9f2ff"/>
+  <text class="head" x="198" y="476">Web 页面</text>
+  <text class="txt" x="198" y="508">index.html / upload.html / character.html</text>
+  <text class="txt" x="198" y="536">聊天、上传、角色展示</text>
+  <text class="small" x="198" y="564">运行在内嵌 Web 容器中</text>
+
+  <rect class="shadow" x="544" y="448" width="300" height="156" rx="18"/>
+  <rect class="box" x="536" y="440" width="300" height="156" fill="#fff0f2"/>
+  <text class="head" x="562" y="476">本地服务层</text>
+  <text class="txt" x="562" y="508">Flask / app.py</text>
+  <text class="txt" x="562" y="536">/chat_stream /config /upload /mic</text>
+  <text class="small" x="562" y="564">通过 localhost 提供业务接口</text>
+
+  <rect class="shadow" x="908" y="448" width="300" height="156" rx="18"/>
+  <rect class="box" x="900" y="440" width="300" height="156" fill="#f1f8e9"/>
+  <text class="head" x="926" y="476">桌面语音模块</text>
+  <text class="txt" x="926" y="508">desktop_voice.py</text>
+  <text class="txt" x="926" y="536">EdgeTTSEngine / Style-Bert-VITS2</text>
+  <text class="small" x="926" y="564">桌面侧 TTS 与音频设备控制</text>
+
+  <rect class="shadow" x="1272" y="448" width="300" height="156" rx="18"/>
+  <rect class="box" x="1264" y="440" width="300" height="156" fill="#e8f7f5"/>
+  <text class="head" x="1290" y="476">角色状态模块</text>
+  <text class="txt" x="1290" y="508">character_overlay.py</text>
+  <text class="txt" x="1290" y="536">CharacterStateManager</text>
+  <text class="small" x="1290" y="564">角色表情、动作与口型控制</text>
+
+  <rect class="shadow" x="316" y="706" width="300" height="146" rx="18"/>
+  <rect class="box" x="308" y="698" width="300" height="146" fill="#f8fafc"/>
+  <text class="head" x="334" y="734">Qt WebEngine 环境</text>
+  <text class="txt" x="334" y="766">QTWEBENGINE_CHROMIUM_FLAGS</text>
+  <text class="txt" x="334" y="794">缓存、用户数据、GPU 配置</text>
+  <text class="small" x="334" y="822">保证内嵌浏览器稳定运行</text>
+
+  <rect class="shadow" x="698" y="706" width="300" height="146" rx="18"/>
+  <rect class="box" x="690" y="698" width="300" height="146" fill="#eef2ff"/>
+  <text class="head" x="716" y="734">运行检查</text>
+  <text class="txt" x="716" y="766">socket / urllib.request</text>
+  <text class="txt" x="716" y="794">build_info / 端口占用检测</text>
+  <text class="small" x="716" y="822">确认 Flask 服务是否可达</text>
+
+  <rect class="shadow" x="1080" y="706" width="300" height="146" rx="18"/>
+  <rect class="box" x="1072" y="698" width="300" height="146" fill="#fff1e7"/>
+  <text class="head" x="1098" y="734">宿主配置与日志</text>
+  <text class="txt" x="1098" y="766">config.json / .env</text>
+  <text class="txt" x="1098" y="794">desktop_runtime.log</text>
+  <text class="small" x="1098" y="822">控制宿主参数与运行记录</text>
+
+  <line class="line" x1="374" y1="259" x2="422" y2="259"/>
+  <text class="small" x="386" y="240">创建并持有</text>
+
+  <line class="line" x1="742" y1="259" x2="790" y2="259"/>
+  <text class="small" x="754" y="240">注入桥接</text>
+
+  <line class="dline" x1="1158" y1="259" x2="1118" y2="259"/>
+  <text class="small" x="1122" y="240">统一 Qt API</text>
+
+  <line class="dline" x1="1446" y1="259" x2="1486" y2="259"/>
+  <text class="small" x="1460" y="240">系统集成</text>
+
+  <line class="line" x1="582" y1="342" x2="330" y2="440"/>
+  <text class="small" x="390" y="382">加载页面内容</text>
+
+  <line class="line" x1="950" y1="342" x2="330" y2="440"/>
+  <text class="small" x="704" y="404">桥接到页面脚本</text>
+
+  <line class="line" x1="480" y1="518" x2="536" y2="518"/>
+  <text class="small" x="486" y="500">localhost / HTTP</text>
+
+  <line class="line" x1="1118" y1="518" x2="1200" y2="518"/>
+  <text class="small" x="1128" y="500">语音状态回写</text>
+
+  <line class="line" x1="1208" y1="518" x2="1264" y2="518"/>
+  <text class="small" x="1216" y="500">角色状态驱动</text>
+
+  <line class="dline" x1="472" y1="770" x2="536" y2="596"/>
+  <text class="small" x="486" y="670">WebEngine 运行参数</text>
+
+  <line class="dline" x1="840" y1="698" x2="690" y2="596"/>
+  <text class="small" x="734" y="650">检查后端服务</text>
+
+  <line class="dline" x1="1222" y1="698" x2="222" y2="596"/>
+  <text class="small" x="648" y="670">配置和日志支撑整个宿主层</text>
+
+  <rect x="48" y="920" width="1688" height="56" rx="14" fill="#ffffff" stroke="#d6deea"/>
+  <text class="head" x="78" y="956">关系总结：</text>
+  <text class="txt" x="228" y="956">desktop_app.py 作为宿主核心，使用 QWebEngineView 承载 Web 页面，使用 QWebChannel 建立桥接，调用 desktop_voice 和 character_overlay 提供语音与角色能力，并通过本地 Flask 服务完成业务请求。</text>
+</svg>

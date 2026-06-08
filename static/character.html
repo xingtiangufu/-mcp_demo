@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Character Overlay</title>
+  <style>
+    :root {
+      --bg: rgba(0, 0, 0, 0);
+    }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .character-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+    }
+
+    @keyframes idle-breathe {
+      0%, 100% { transform: translateY(0) scale(1.000); }
+      50% { transform: translateY(-4px) scale(1.002); }
+    }
+
+    @keyframes speaking {
+      0%, 100% { transform: rotate(0deg) translateX(0); }
+      25% { transform: rotate(-1.5deg) translateX(-2px); }
+      75% { transform: rotate(1deg) translateX(2px); }
+    }
+
+    @keyframes thinking {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(2.5deg) translateY(3px); }
+    }
+
+    @keyframes listening {
+      0%, 100% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.015) translateY(-2px); }
+    }
+
+    @keyframes happy-pop {
+      0%, 100% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-5px) scale(1.012); }
+    }
+
+    .character {
+      width: auto;
+      height: min(200px, 90%);
+      max-width: 100%;
+      display: block;
+      margin: 0 auto;
+      user-select: none;
+      pointer-events: none;
+      animation: idle-breathe 5s ease-in-out infinite;
+      transform-origin: center center;
+      transition: opacity 0.12s ease, filter 0.25s ease;
+    }
+
+    .character-shell.speaking .character {
+      animation: speaking 1.8s ease-in-out infinite;
+    }
+
+    .character-shell.listening .character {
+      animation: listening 2s ease-in-out infinite;
+    }
+
+    .character-shell.thinking .character {
+      animation: thinking 3s ease-in-out infinite;
+    }
+
+    .character-shell.happy .character,
+    .character-shell.smile .character,
+    .character-shell.emotion-happy .character,
+    .character-shell.emotion-smile .character {
+      animation: happy-pop 2.2s ease-in-out infinite;
+    }
+
+    .character.gesture {
+      animation: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="character-shell idle" id="character-shell">
+      <img class="character" id="character" src="../character.png" alt="Character">
+    </div>
+  </div>
+  <script>
+    const shell = document.getElementById("character-shell");
+    const image = document.getElementById("character");
+
+    const state = {
+      mode: "idle",
+      params: {},
+      expression: "neutral",
+      expressionTimer: null,
+      mouthOpen: 0,
+      lastLoadedSrc: "../character.png"
+    };
+
+    function normalizeMode(mode) {
+      const normalized = typeof mode === "string" ? mode.trim().toLowerCase() : "idle";
+      if (["happy", "success", "done", "complete", "completed", "smile", "sad", "error", "failed", "failure", "not_found", "empty"].includes(normalized)) {
+        return "emotion";
+      }
+      return ["idle", "thinking", "speaking", "listening", "emotion"].includes(normalized)
+        ? normalized
+        : "idle";
+    }
+
+    function normalizeExpression(value) {
+      const normalized = typeof value === "string" ? value.trim().toLowerCase() : "";
+      if (["happy", "success", "done", "complete", "completed"].includes(normalized)) return "happy";
+      if (["smile", "pleased"].includes(normalized)) return "smile";
+      if (["sad", "error", "failed", "failure", "not_found", "empty"].includes(normalized)) return "sad";
+      if (["thinking", "worried", "concerned"].includes(normalized)) return "thinking";
+      return "neutral";
+    }
+
+    function expressionFor(mode, params) {
+      if (params && typeof params.expression === "string") {
+        const fromParam = normalizeExpression(params.expression);
+        if (fromParam !== "neutral") return fromParam;
+      }
+      if (params && typeof params.emotion === "string") {
+        const fromEmotion = normalizeExpression(params.emotion);
+        if (fromEmotion !== "neutral") return fromEmotion;
+      }
+      return normalizeExpression(mode);
+    }
+
+    function setShellClass(mode, expression) {
+      const normalized = normalizeMode(mode);
+      const classes = ["character-shell", normalized];
+      if (expression && expression !== "neutral") {
+        classes.push(`emotion-${expression}`);
+      }
+      shell.className = classes.join(" ");
+    }
+
+    function resolveImageCandidates(mode, params) {
+      const expression = expressionFor(mode, params || {});
+      const normalized = normalizeMode(mode);
+      const candidates = [];
+
+      if (expression === "happy") {
+        candidates.push("../character_happy.png", "../character_smile.png");
+      } else if (expression === "smile") {
+        candidates.push("../character_smile.png", "../character_happy.png");
+      } else if (expression === "sad") {
+        candidates.push("../character_sad.png");
+      } else if (expression === "thinking") {
+        candidates.push("../character_thinking.png");
+      }
+
+      if (normalized === "speaking") {
+        candidates.push("../character_speaking.png", "../character_smile.png");
+      } else if (normalized === "listening") {
+        candidates.push("../character_listening.png");
+      } else if (normalized === "thinking") {
+        candidates.push("../character_thinking.png");
+      } else if (normalized === "idle") {
+        candidates.push("../character_idle.png");
+      }
+
+      candidates.push("../character.png");
+      return [...new Set(candidates)];
+    }
+
+    function loadCharacterImage(candidates, index = 0) {
+      const nextSrc = candidates[index] || "../character.png";
+      if (state.lastLoadedSrc === nextSrc && image.getAttribute("src") === nextSrc) {
+        return;
+      }
+
+      const probe = new Image();
+      probe.onload = () => {
+        image.style.visibility = "visible";
+        image.src = nextSrc;
+        state.lastLoadedSrc = nextSrc;
+      };
+      probe.onerror = () => {
+        if (index + 1 < candidates.length) {
+          loadCharacterImage(candidates, index + 1);
+        }
+      };
+      probe.src = nextSrc;
+    }
+
+    function applyState() {
+      const displayExpression = state.expression !== "neutral"
+        ? state.expression
+        : (state.mode === "thinking" ? "thinking" : "neutral");
+      setShellClass(state.mode, displayExpression);
+      loadCharacterImage(resolveImageCandidates(state.mode, {
+        ...state.params,
+        expression: displayExpression
+      }));
+    }
+
+    window.setCharacterState = function setCharacterState(mode, params) {
+      const nextMode = normalizeMode(mode);
+      const nextExpression = expressionFor(mode, params || {});
+      const duration = params && Number(params.duration || params.duration_ms || 0);
+      state.mode = nextMode;
+      state.params = params && typeof params === "object" ? params : {};
+
+      if (state.expressionTimer) {
+        clearTimeout(state.expressionTimer);
+        state.expressionTimer = null;
+      }
+
+      state.expression = nextExpression;
+      if (duration > 0 && nextExpression !== "neutral") {
+        state.expressionTimer = setTimeout(() => {
+          state.expression = "neutral";
+          applyState();
+        }, duration);
+      }
+
+      applyState();
+    };
+
+    window.setMouthOpen = function setMouthOpen(value) {
+      state.mouthOpen = Number(value) || 0;
+    };
+
+    function scheduleSmallGesture() {
+      const delay = 8000 + Math.random() * 4000;
+      setTimeout(() => {
+        if (state.mode === "idle") {
+          image.classList.add("gesture");
+          const previousExpression = state.expression;
+          state.expression = "smile";
+          applyState();
+          image.style.transform = "rotate(-2deg) translateX(-3px)";
+          setTimeout(() => {
+            image.style.transform = "";
+            image.classList.remove("gesture");
+            state.expression = previousExpression;
+            applyState();
+          }, 700);
+        }
+        scheduleSmallGesture();
+      }, delay);
+    }
+
+    image.onerror = () => {
+      image.style.visibility = "hidden";
+    };
+
+    applyState();
+    scheduleSmallGesture();
+  </script>
+</body>
+</html>
