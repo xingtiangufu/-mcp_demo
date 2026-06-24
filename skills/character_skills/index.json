@@ -1,0 +1,31 @@
+{
+  "package_id": "shiki_natsume_skills",
+  "character_id": "shiki_natsume",
+  "version": "1.0",
+  "skills": [
+    {
+      "file": "task_decomposition.json",
+      "skill_id": "task_decomposition",
+      "name": "任务分解",
+      "category": "assistant_core"
+    },
+    {
+      "file": "memory_organization.json",
+      "skill_id": "memory_organization",
+      "name": "记忆整理",
+      "category": "memory"
+    },
+    {
+      "file": "companionship_response.json",
+      "skill_id": "companionship_response",
+      "name": "陪伴回应",
+      "category": "emotion"
+    },
+    {
+      "file": "embodied_action_planning.json",
+      "skill_id": "embodied_action_planning",
+      "name": "具身动作规划",
+      "category": "embodied"
+    }
+  ]
+}

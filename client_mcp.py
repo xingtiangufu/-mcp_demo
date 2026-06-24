@@ -2291,7 +2291,7 @@ def chat_stream(user_input: str, image_b64: str = None, image_mime: str = None):
             user_msg["content"] = tagged_user_input
 
         # ── Memory 上下文注入 ───────────────────────────────────────────────────
-        memory_ctx = None if fast_text_path else _build_memory_context(tagged_user_input)
+        memory_ctx = _build_memory_context(tagged_user_input)
         transient_memory_msg = None
         if memory_ctx:
             transient_memory_msg = {

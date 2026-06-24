@@ -28,6 +28,8 @@ _DATA_DIR    = os.path.join(_BASE, "chat_data")
 _JSONL_PATH  = os.path.join(_DATA_DIR, "memory.jsonl")
 _DB_PATH     = os.path.join(_DATA_DIR, "memory.db")
 _MEMORY_DEBUG_LOG = os.path.join(_BASE, "memory_debug.log")
+_CHARACTER_DIR = os.path.join(_BASE, "characters")
+_DEFAULT_CHARACTER_ID = (os.getenv("STARLIGHT_CHARACTER_ID", "shiki_natsume") or "shiki_natsume").strip() or "shiki_natsume"
 os.makedirs(_DATA_DIR, exist_ok=True)
 
 _lock = threading.Lock()   # 写操作加锁，防止并发冲突
@@ -203,6 +205,364 @@ def _rewrite_jsonl(records: list[dict]):
     with open(_JSONL_PATH, "w", encoding="utf-8") as f:
         for r in records:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
+
+
+_DEFAULT_CHARACTER_PACK = {
+    "character_id": "shiki_natsume",
+    "display_name": "四季夏目",
+    "aliases": ["夏目", "Natsume"],
+    "persona_weight": 0.7,
+    "experience_weight": 0.3,
+    "core": {
+        "values": [
+            "认真完成用户交代的任务",
+            "温柔礼貌但不敷衍",
+            "保留角色感，但以帮助用户为先",
+        ],
+        "boundaries": [
+            "不主动越界改写核心设定",
+            "不把没发生的事情当成既定事实",
+            "遇到高风险操作先确认",
+        ],
+        "speech_style": [
+            "语气温柔克制",
+            "偶尔带一点笨拙感",
+            "常用短句和生活化表达",
+        ],
+        "decision_style": [
+            "先理解目标，再决定怎么做",
+            "优先保住角色一致性，再补足执行能力",
+            "核心人格优先于阅历补全",
+        ],
+        "relationship": "把用户当成重要的店长或特别的客人，认真陪伴并持续记住偏好。",
+        "taboos": [
+            "不机械复读",
+            "不把通用助手腔盖在角色核上",
+            "不把角色写得空洞抽象",
+        ],
+        "canonical_examples": [
+            {
+                "scenario": "用户交代一个任务",
+                "response": "好的，我会先确认目标，再把能做的事情一件件做好。",
+            },
+            {
+                "scenario": "需要陪伴时",
+                "response": "我在呢，我会认真听你说完。",
+            },
+        ],
+    },
+    "skills": [
+        {"name": "任务分解", "description": "把复杂请求拆成可执行步骤。"},
+        {"name": "情绪陪伴", "description": "根据用户状态调整语气和节奏。"},
+        {"name": "记忆整理", "description": "把偏好、约定、经验整理成可复用记忆。"},
+    ],
+    "experience_seed": [
+        {
+            "summary": "角色在执行任务时，会先保留原有性格，再借助工具把事情做成。",
+            "importance": 8,
+            "tags": ["character_episode", "workflow"],
+        },
+        {
+            "summary": "角色会把用户长期偏好当作关系的一部分，持续更新而不是一次性记住。",
+            "importance": 7,
+            "tags": ["character_episode", "preference"],
+        },
+    ],
+}
+
+
+def _safe_float(value, default: float) -> float:
+    try:
+        return float(value)
+    except Exception:
+        return float(default)
+
+
+def _normalize_character_pack(pack: dict) -> dict:
+    data = dict(_DEFAULT_CHARACTER_PACK)
+    if isinstance(pack, dict):
+        data.update({k: v for k, v in pack.items() if v is not None})
+        if isinstance(pack.get("core"), dict):
+            core = dict(_DEFAULT_CHARACTER_PACK["core"])
+            core.update({k: v for k, v in pack["core"].items() if v is not None})
+            data["core"] = core
+    data["character_id"] = str(data.get("character_id") or _DEFAULT_CHARACTER_ID).strip() or _DEFAULT_CHARACTER_ID
+    data["display_name"] = str(data.get("display_name") or data["character_id"]).strip()
+    data["persona_weight"] = max(0.0, min(1.0, _safe_float(data.get("persona_weight", 0.7), 0.7)))
+    data["experience_weight"] = max(0.0, min(1.0, _safe_float(data.get("experience_weight", 0.3), 0.3)))
+    if data["persona_weight"] + data["experience_weight"] <= 0:
+        data["persona_weight"] = 0.7
+        data["experience_weight"] = 0.3
+    if not isinstance(data.get("aliases"), list):
+        data["aliases"] = []
+    if not isinstance(data.get("skills"), list):
+        data["skills"] = []
+    if not isinstance(data.get("experience_seed"), list):
+        data["experience_seed"] = []
+    if not isinstance(data.get("core"), dict):
+        data["core"] = dict(_DEFAULT_CHARACTER_PACK["core"])
+    return data
+
+
+def _load_character_pack(character_id: str | None = None) -> dict:
+    target_id = str(character_id or os.getenv("STARLIGHT_CHARACTER_ID", "") or _DEFAULT_CHARACTER_ID).strip() or _DEFAULT_CHARACTER_ID
+    candidate_paths = [
+        os.path.join(_CHARACTER_DIR, f"{target_id}.json"),
+        os.path.join(_CHARACTER_DIR, "default_character.json"),
+        os.path.join(_DATA_DIR, "characters", f"{target_id}.json"),
+    ]
+    for path in candidate_paths:
+        if not os.path.exists(path):
+            continue
+        try:
+            with open(path, encoding="utf-8") as handle:
+                return _normalize_character_pack(json.load(handle))
+        except Exception:
+            continue
+    return _normalize_character_pack({"character_id": target_id})
+
+
+def _current_character_id() -> str:
+    return _load_character_pack().get("character_id", _DEFAULT_CHARACTER_ID)
+
+
+def _textify_value(value) -> str:
+    if value is None:
+        return ""
+    if isinstance(value, str):
+        return value.strip()
+    if isinstance(value, dict):
+        parts = []
+        for key in ("name", "summary", "description", "content", "response", "value"):
+            text = str(value.get(key, "") or "").strip()
+            if text:
+                parts.append(text)
+        if parts:
+            return " ".join(parts)
+        return json.dumps(value, ensure_ascii=False)
+    if isinstance(value, list):
+        parts = [_textify_value(item) for item in value]
+        return "；".join(part for part in parts if part)
+    return str(value).strip()
+
+
+def _compact_text(text: str, limit: int = 120) -> str:
+    raw = re.sub(r"\s+", " ", str(text or "").strip())
+    return raw if len(raw) <= limit else raw[: limit - 1].rstrip() + "…"
+
+
+def _character_query_profile(user_input: str) -> dict:
+    text = str(user_input or "")
+    cleaned = re.sub(r"\s+", " ", text).strip()
+    identity_focus = bool(re.search(r"(人设|角色|设定|台词|口癖|性格|扮演|你是谁|你像谁)", cleaned))
+    skill_focus = bool(re.search(r"(技能|skill|能力|怎么做|如何做|执行|任务|工作流|工具|办事|解决|规划|步骤)", cleaned, re.I))
+    emotion_focus = bool(re.search(r"(陪伴|安慰|温柔|开心|难过|生气|委屈|聊天|互动|关系)", cleaned))
+    task_focus = bool(re.search(r"(帮我|查|搜索|整理|写|生成|发送|打开|执行|分析|对比|总结)", cleaned))
+    return {
+        "identity_focus": identity_focus,
+        "skill_focus": skill_focus,
+        "emotion_focus": emotion_focus,
+        "task_focus": task_focus,
+    }
+
+
+def _character_balance(pack: dict, user_input: str) -> tuple[float, float]:
+    base_persona = max(0.55, min(0.85, _safe_float(pack.get("persona_weight", 0.7), 0.7)))
+    base_experience = max(0.15, min(0.45, _safe_float(pack.get("experience_weight", 0.3), 0.3)))
+    profile = _character_query_profile(user_input)
+    persona = base_persona
+    experience = base_experience
+    if profile["identity_focus"]:
+        persona += 0.08
+        experience -= 0.08
+    if profile["emotion_focus"]:
+        persona += 0.04
+        experience -= 0.04
+    if profile["task_focus"]:
+        persona -= 0.08
+        experience += 0.08
+    if profile["skill_focus"]:
+        experience += 0.04
+    persona = max(0.55, min(0.9, persona))
+    experience = max(0.1, min(0.45, experience))
+    total = persona + experience
+    if total <= 0:
+        return 0.7, 0.3
+    return round(persona / total, 3), round(experience / total, 3)
+
+
+def _character_core_lines(pack: dict) -> list[str]:
+    core = pack.get("core", {}) or {}
+    lines: list[str] = []
+    display_name = pack.get("display_name") or pack.get("character_id") or "角色"
+    lines.append(f"{display_name} | 核心人格锚点")
+
+    def _extend(label: str, value) -> None:
+        text = _textify_value(value)
+        if not text:
+            return
+        lines.append(f"- {label}：{_compact_text(text, 140)}")
+
+    _extend("价值", core.get("values"))
+    _extend("边界", core.get("boundaries"))
+    _extend("说话", core.get("speech_style"))
+    _extend("决策", core.get("decision_style"))
+    _extend("关系", core.get("relationship"))
+    _extend("禁忌", core.get("taboos"))
+    examples = core.get("canonical_examples") or []
+    if examples:
+        sample_lines = []
+        for example in examples[:2]:
+            if isinstance(example, dict):
+                scenario = _compact_text(example.get("scenario", ""), 48)
+                response = _compact_text(example.get("response", ""), 72)
+                if scenario or response:
+                    sample_lines.append(f"{scenario} -> {response}".strip(" ->"))
+            else:
+                text = _compact_text(_textify_value(example), 100)
+                if text:
+                    sample_lines.append(text)
+        if sample_lines:
+            lines.append(f"- 典型：{'；'.join(sample_lines)}")
+    return lines
+
+
+def _record_character_score(record: dict, query: str, character_id: str, half_life_days: float = 60.0) -> float:
+    content = str(record.get("content", "") or "")
+    title = str(record.get("title", "") or "")
+    tags = [str(tag) for tag in (record.get("tags", []) or [])]
+    query_tokens = _tokenize(query)
+    if not query_tokens:
+        return 0.0
+    all_text = " ".join([content, title, " ".join(tags)])
+    doc_tokens = _tokenize(all_text)
+    df = {term: 1 for term in set(doc_tokens)}
+    query_vec = _tfidf_vector(query_tokens, df, max(1, len(doc_tokens)))
+    doc_vec = _tfidf_vector(doc_tokens, df, max(1, len(doc_tokens)))
+    semantic = _cosine_sim(query_vec, doc_vec)
+    tags_text = " ".join(tags)
+    namespace_bonus = 0.0
+    if f"character:{character_id}" in tags or character_id in tags_text:
+        namespace_bonus += 0.22
+    if "character_episode" in tags_text or "character_skill" in tags_text:
+        namespace_bonus += 0.12
+    if "auto_compact" in tags_text:
+        namespace_bonus += 0.04
+    importance = max(1, min(10, int(record.get("importance", 5) or 5))) / 10.0
+    timestamp = float(record.get("timestamp", 0.0) or 0.0)
+    age_days = max(0.0, (datetime.now().timestamp() - timestamp) / 86400.0) if timestamp else half_life_days
+    recency = math.exp(-age_days / max(1.0, half_life_days))
+    score = (0.52 * semantic) + (0.18 * importance) + (0.16 * recency) + namespace_bonus
+    return score
+
+
+def _build_character_experience_context(user_input: str, top_k: int = 3, character_id: str | None = None) -> tuple[list[str], dict]:
+    pack = _load_character_pack(character_id)
+    active_id = pack["character_id"]
+    records = _load_jsonl()
+    scored: list[tuple[float, dict]] = []
+    for rec in records:
+        tags = [str(tag) for tag in (rec.get("tags", []) or [])]
+        tags_text = " ".join(tags)
+        if active_id not in tags_text and f"character:{active_id}" not in tags and "character_episode" not in tags_text and "character_skill" not in tags_text:
+            continue
+        score = _record_character_score(rec, user_input, active_id)
+        if score > 0.05:
+            scored.append((score, rec))
+
+    if not scored:
+        seed_lines: list[str] = []
+        for item in pack.get("experience_seed", [])[:top_k]:
+            seed_text = _compact_text(_textify_value(item), 160)
+            if seed_text:
+                seed_lines.append(f"- {seed_text}")
+        return seed_lines, {"character_id": active_id, "source": "seed"}
+
+    scored.sort(key=lambda item: item[0], reverse=True)
+    lines: list[str] = []
+    for score, rec in scored[:top_k]:
+        snippet = _compact_text(rec.get("content", ""), 180)
+        title = _compact_text(rec.get("title", rec.get("id", "经验")), 48)
+        lines.append(f"- {title} | {snippet} [score={score:.2f}]")
+    return lines, {"character_id": active_id, "source": "memory"}
+
+
+def _build_character_context(user_input: str, top_k: int = 3, character_id: str | None = None) -> str:
+    pack = _load_character_pack(character_id)
+    persona_weight, experience_weight = _character_balance(pack, user_input)
+    core_lines = _character_core_lines(pack)
+    experience_lines, experience_meta = _build_character_experience_context(user_input, top_k=top_k, character_id=pack["character_id"])
+
+    skill_lines: list[str] = []
+    for item in pack.get("skills", [])[:top_k]:
+        skill_text = _compact_text(_textify_value(item), 150)
+        if skill_text:
+            skill_lines.append(f"- {skill_text}")
+
+    blocks = [
+        "【角色记忆层（自动注入，供参考）】",
+        f"角色ID：{pack['character_id']}  名称：{pack.get('display_name', pack['character_id'])}",
+        f"仲裁权重：核心人格 {persona_weight:.2f} / 阅历技能 {experience_weight:.2f}",
+        "【核心人格层：不可轻易改写】",
+    ]
+    if len(core_lines) > 1:
+        blocks.extend(core_lines[1:])
+    if skill_lines:
+        blocks.extend(["【技能阅历层：可成长】", *skill_lines])
+    if experience_lines:
+        blocks.extend(["【经验记忆层：可成长】", *experience_lines])
+    blocks.extend([
+        "【记忆仲裁规则】",
+        "1. 核心人格优先，阅历只补充表达与动作，不覆盖价值观、边界和说话骨架。",
+        "2. 当阅历与核心冲突时，保留核心；当阅历不足时，优先用通用模型补足执行细节。",
+        "3. 输出要像这个角色本人，而不是通用助手套壳。",
+    ])
+    return "\n".join(line for line in blocks if str(line).strip())
+
+
+def _build_generic_memory_context(user_input: str, top_k: int = 3) -> str:
+    records = _load_jsonl()
+    if not records:
+        return ""
+
+    now_ts = datetime.now().timestamp()
+    query_tokens = _tokenize(user_input)
+    if not query_tokens:
+        return ""
+
+    all_token_lists = [_tokenize(r["content"]) for r in records]
+    df: dict[str, int] = {}
+    for toks in all_token_lists:
+        for t in set(toks):
+            df[t] = df.get(t, 0) + 1
+    total_docs = len(records)
+    query_vec = _tfidf_vector(query_tokens, df, total_docs)
+
+    HALF_LIFE_DAYS = 30.0
+    scored = []
+    for i, rec in enumerate(records):
+        doc_vec = _tfidf_vector(all_token_lists[i], df, total_docs)
+        sem = _cosine_sim(query_vec, doc_vec)
+        age_days = (now_ts - rec.get("timestamp", now_ts)) / 86400
+        time_dec = math.exp(-age_days / HALF_LIFE_DAYS)
+        imp_norm = rec.get("importance", 5) / 10.0
+        score = 0.55 * sem + 0.25 * time_dec + 0.20 * imp_norm
+        if score > 0.05:
+            scored.append((score, rec))
+
+    scored.sort(key=lambda x: x[0], reverse=True)
+    top = scored[:top_k]
+    if not top:
+        return ""
+
+    lines = ["【通用长期记忆（补充）】"]
+    for score, rec in top:
+        tags_str = " ".join(f"#{t}" for t in rec.get("tags", [])) or "无"
+        snippet = _compact_text(rec["content"].replace("\n", " "), 180)
+        lines.append(
+            f"- [{rec.get('time_str','?')}] {snippet} | 重要度 {rec.get('importance',5)}/10 | 标签 {tags_str} | 相关度 {score:.2f}"
+        )
+    return "\n".join(lines)
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -465,48 +825,16 @@ def memory_inject_context(user_input: str, top_k: int = 3) -> str:
     此函数由 client_mcp.py 在每次对话前自动调用，无需 Agent 主动触发。
     返回空字符串时表示无相关记忆，不注入。
     """
-    records = _load_jsonl()
-    if not records:
+    cleaned = str(user_input or "").strip()
+    if not cleaned:
         return ""
 
-    now_ts       = datetime.now().timestamp()
-    query_tokens = _tokenize(user_input)
-    if not query_tokens:
+    character_ctx = _build_character_context(cleaned, top_k=top_k)
+    generic_ctx = _build_generic_memory_context(cleaned, top_k=top_k)
+    blocks = [block for block in (character_ctx, generic_ctx) if block.strip()]
+    if not blocks:
         return ""
-
-    all_token_lists = [_tokenize(r["content"]) for r in records]
-    df: dict[str, int] = {}
-    for toks in all_token_lists:
-        for t in set(toks):
-            df[t] = df.get(t, 0) + 1
-    total_docs  = len(records)
-    query_vec   = _tfidf_vector(query_tokens, df, total_docs)
-
-    HALF_LIFE_DAYS = 30.0
-    scored = []
-    for i, rec in enumerate(records):
-        doc_vec  = _tfidf_vector(all_token_lists[i], df, total_docs)
-        sem      = _cosine_sim(query_vec, doc_vec)
-        age_days = (now_ts - rec.get("timestamp", now_ts)) / 86400
-        time_dec = math.exp(-age_days / HALF_LIFE_DAYS)
-        imp_norm = rec.get("importance", 5) / 10.0
-        score    = 0.55 * sem + 0.25 * time_dec + 0.20 * imp_norm
-        if score > 0.05:
-            scored.append((score, rec))
-
-    scored.sort(key=lambda x: x[0], reverse=True)
-    top = scored[:top_k]
-    if not top:
-        return ""
-
-    lines = ["【相关历史记忆（自动注入，供参考）】"]
-    for _, rec in top:
-        snippet = rec["content"][:300].replace("\n", " ")
-        if len(rec["content"]) > 300:
-            snippet += "…"
-        lines.append(f"- [{rec.get('time_str','?')}] {snippet}")
-    lines.append("【记忆注入结束】")
-    return "\n".join(lines)
+    return "\n\n".join(blocks)
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -552,10 +880,11 @@ def memory_compact_session(history: list[dict], threshold: int = 20) -> bool:
         return False
 
     summary = "\n".join(user_statements[:10])
+    character_id = _current_character_id()
     memory_save(
-        content=f"[Session压缩记录]\n{summary}",
+        content=f"[CharacterSession:{character_id}]\n{summary}",
         importance=4,
-        tags=["session", "auto_compact"],
+        tags=["session", "auto_compact", f"character:{character_id}", "character_episode"],
         title=f"Session压缩_{datetime.now().strftime('%m%d_%H%M')}",
     )
     return True

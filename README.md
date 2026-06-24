@@ -9,6 +9,19 @@
 
 ---
 
+## 🆕 最新版本说明
+
+这一版在原有本地 AI 助手基础上，加入了更完整的 MCP 记忆与角色成长机制：
+
+- **角色包系统**：`characters/` 目录用于维护角色核心人格、说话风格、边界、阅历种子和成长策略，默认角色为「四季夏目」。
+- **角色记忆层**：长期记忆会在对话前自动注入，并区分「核心人格层」「技能阅历层」「经验记忆层」，避免阅历覆盖核心设定。
+- **记忆仲裁机制**：新增 `character_arbitrator.py`，可按人格匹配、表达风格、任务完成度和安全边界对候选回复打分。
+- **Memory MCP Server**：新增 `memory_mcp_server.py`，把 `tools/memory_tools.py` 的记忆保存、检索、读取、列表和删除能力包装成标准 MCP Server。
+- **角色技能拆分**：`skills/character_skills/` 将任务分解、记忆整理、陪伴回应、具身动作规划等能力独立成结构化 JSON，便于扩展。
+- **自动记忆增强**：对话压缩记录会带上角色命名空间，方便不同角色或长期关系独立沉淀经验。
+
+---
+
 ## ✨ 功能一览
 
 | 功能 | 说明 |
@@ -19,6 +32,8 @@
 | 🌐 **联网搜索** | 实时联网搜索信息（DuckDuckGo） |
 | 💬 **微信控制** | 搜索联系人、填入消息、发送消息（Windows） |
 | 🧠 **长期记忆** | BM25 + TF-IDF 混合检索，自动上下文注入，对话压缩 |
+| 🧩 **MCP 记忆服务** | 可通过标准 MCP Server 暴露记忆工具 |
+| 🎭 **角色成长** | 角色包 + 技能包 + 阅历记忆，保持人设一致并逐步学习 |
 | 🎤 **语音识别** | 麦克风录音 + Whisper 离线识别 |
 | 📤 **文件上传** | 上传文件供 AI 助手读取处理 |
 | 🖼️ **图片识别** | 拍照/选图发送给 AI 分析 |
@@ -32,8 +47,8 @@
 ### 1️⃣ 克隆项目
 
 ```bash
-git clone https://github.com/你的用户名/你的仓库名.git
-cd 你的仓库名
+git clone https://github.com/xingtiangufu/-mcp_demo.git
+cd -mcp_demo
 ```
 
 ### 2️⃣ 填入 API Key
@@ -77,6 +92,8 @@ python app.py
 .
 ├── app.py                  # 主程序（Flask 服务器）
 ├── client_mcp.py           # AI 对话核心（工具调用 + 流式输出）
+├── memory_mcp_server.py    # 标准 MCP 记忆服务入口
+├── character_arbitrator.py # 角色回复仲裁与评分工具
 ├── security_server.py      # 安全中间层（模糊匹配 + 速率限制）
 ├── config.json             # 全局配置（UI / 工具 / 安全 / TTS）
 ├── requirements.txt        # Python 依赖
@@ -101,6 +118,13 @@ python app.py
 ├── prompts/
 │   └── system_prompt.md    # AI 角色提示词
 │
+├── characters/
+│   ├── README.md           # 角色包格式说明
+│   └── shiki_natsume.json  # 默认角色包
+│
+├── skills/
+│   └── character_skills/   # 角色技能 JSON 包
+│
 ├── chat_data/              # 运行时数据（自动创建）
 │   ├── memory.jsonl        # 长期记忆持久化
 │   └── memory.db           # FTS5 全文索引
@@ -117,6 +141,14 @@ python app.py
 ### 自定义 AI 人设
 
 编辑 `prompts/system_prompt.md`，改成你想要的任何角色和风格。
+
+如果要使用结构化角色包，编辑 `characters/<character_id>.json`。默认读取 `shiki_natsume`，也可以通过环境变量切换：
+
+```env
+STARLIGHT_CHARACTER_ID=shiki_natsume
+```
+
+角色包中的 `core_persona` / `core` 保存核心人格，`skills` 和 `skill_refs` 保存可成长技能，`experience_seed` 保存初始阅历。运行时记忆会优先保护核心人格，再用技能和经验补足任务执行。
 
 ### 开关工具
 
@@ -197,6 +229,8 @@ MODEL_NAME=qwen2.5:7b
 - **对话压缩**：对话历史过长时自动将旧内容压缩写入记忆
 - **记忆管理**：通过 Web UI 的「🧠 记忆库」按钮可视化管理
 - **混合检索**：FTS5 全文索引 + TF-IDF 向量 + 时间衰减 + 重要度加权融合
+- **角色命名空间**：压缩记忆会写入 `character:<character_id>` 标签，支持角色经验沉淀
+- **MCP 接入**：运行 `python memory_mcp_server.py` 可把记忆工具作为 MCP Server 暴露给外部客户端
 
 ---
 
